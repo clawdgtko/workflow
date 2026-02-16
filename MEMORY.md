@@ -97,11 +97,23 @@ Site de guides d'épisodes pour séries TV et anime. Permet de savoir quels épi
 **Stack**: Cloudflare Workers
 
 ### Description
-Portail personnel regroupant toutes les apps et outils déployés.
+Portail personnel regroupant toutes les apps déployées. Design glassy cards, recherche intégrée, responsive.
 
-### Apps listées
-- **Filler Tracker** - Guide d'épisodes TV/anime
-- *(à compléter avec d'autres apps)*
+### Apps déployées (8 total)
+
+**🎬 Entertainment (5):**
+- **Puissance 4** - Jeu stratégie 2 joueurs (D1 Database)
+- **TicTacToe** - Morpion moderne avec animations
+- **Stargate Atlantis Guide** - 5 saisons, filtres multi-sélection
+- **Stargate SG-1 Guide** - 10 saisons (214 épisodes)
+- **Stargate Universe Guide** - 2 saisons, ton sombre
+
+**⚡ Productivité (2):**
+- **Calc SaaS** - Métriques MRR/ARR/Churn/LTV/CAC
+- **Config Editor** - Éditeur SOUL.md/HEARTBEAT.md avec versioning
+
+**🎬 Lié au portail:**
+- **Filler Tracker** - Guide épisodes TV/anime (séparé mais référencé)
 
 ### Déploiement
 ```bash
