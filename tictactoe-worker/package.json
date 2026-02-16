@@ -1,0 +1,12 @@
+{
+  "name": "tictactoe-game",
+  "version": "1.0.0",
+  "description": "TicTacToe game on Cloudflare Workers",
+  "main": "index.js",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

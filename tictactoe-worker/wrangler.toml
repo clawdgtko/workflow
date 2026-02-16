@@ -1,0 +1,7 @@
+name = "tictactoe-game"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# Pour lier à GitHub (déploiement auto sur push)
+# 1. Activer Cloudflare Pages ou utiliser GitHub Actions
+# 2. Ou garder Worker classique avec deploy manuel

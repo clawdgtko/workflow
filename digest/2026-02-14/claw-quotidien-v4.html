@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Claw Quotidien - 14 Février 2025</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        @page { size: A4; margin: 15mm 18mm 20mm 18mm; }
+        @page :first { margin-top: 10mm; }
+        
+        body {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 10.5pt;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f5f5f0;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .masthead {
+            text-align: center;
+            padding: 0 0 15px 0;
+            border-bottom: 3px double #1a1a1a;
+            margin-bottom: 20px;
+            page-break-after: avoid;
+        }
+        
+        .masthead-date {
+            font-size: 9pt;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            color: #444;
+        }
+        
+        .masthead-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36pt;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        
+        .masthead-subtitle {
+            font-style: italic;
+            font-size: 10pt;
+            color: #444;
+            border-top: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+            padding: 6px 0;
+            margin-top: 10px;
+        }
+        
+        .sections-nav {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 8px 0;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            page-break-after: avoid;
+        }
+        
+        .main-article {
+            page-break-inside: avoid;
+            margin-bottom: 25px;
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+            display: block;
+            border: 1px solid #ddd;
+        }
+        
+        .kicker {
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #c41e3a;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 22pt;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+        
+        .standfirst {
+            font-size: 11pt;
+            font-style: italic;
+            color: #333;
+            border-left: 3px solid #1a1a1a;
+            padding-left: 15px;
+            margin-bottom: 12px;
+        }
+        
+        .byline {
+            font-size: 9pt;
+            color: #666;
+            margin-bottom: 12px;
+            border-bottom: 1px dotted #ccc;
+            padding-bottom: 8px;
+        }
+        
+        .article-body p {
+            margin-bottom: 0.9em;
+            text-align: justify;
+        }
+        
+        .article-body p:first-of-type::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.85;
+            padding-right: 8px;
+            padding-top: 4px;
+            font-weight: 700;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .column-article {
+            page-break-inside: avoid;
+        }
+        
+        .column-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        .column-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 12pt;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .column-kicker {
+            font-size: 7pt;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16pt;
+            border-bottom: 2px solid #1a1a1a;
+            padding-bottom: 8px;
+            margin: 30px 0 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            page-break-after: avoid;
+        }
+        
+        .voix-du-peuple {
+            background: #faf8f5;
+            border-left: 4px solid #c9b896;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+        
+        .voix-intro {
+            font-style: italic;
+            font-size: 10pt;
+            color: #555;
+            margin-bottom: 15px;
+            border-bottom: 1px dotted #c9b896;
+            padding-bottom: 10px;
+        }
+        
+        .citation {
+            background: #fff;
+            border-left: 3px solid #667eea;
+            padding: 10px 15px;
+            margin: 12px 0;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+        
+        .citation-text {
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        
+        .citation-source {
+            font-size: 8pt;
+            color: #666;
+        }
+        
+        .news-briefs {
+            background: #f9f9f7;
+            padding: 15px 20px;
+            margin-top: 20px;
+            border-top: 2px solid #1a1a1a;
+        }
+        
+        .brief-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .brief-item {
+            padding: 10px 0;
+            border-bottom: 1px dotted #ccc;
+            page-break-inside: avoid;
+        }
+        
+        .brief-title {
+            font-weight: bold;
+            font-size: 10pt;
+            margin-bottom: 3px;
+        }
+        
+        .brief-text {
+            font-size: 9pt;
+            color: #444;
+        }
+        
+        .sources {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            font-size: 8pt;
+            color: #666;
+        }
+        
+        .sources-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 9pt;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 1px solid #ddd;
+            font-size: 8pt;
+            color: #888;
+        }
+        
+        .ps {
+            font-size: 9pt;
+            font-style: italic;
+            color: #555;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f9f9f7;
+            border-left: 2px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <header class="masthead">
+        <div class="masthead-date">14 Février 2025</div>
+        <h1 class="masthead-title">Le Claw Quotidien</h1>
+        <div class="masthead-subtitle">Feuille d'informations technologiques sans concession ni complaisance</div>
+    </header>
+    
+    <nav class="sections-nav">
+        <span>Intelligence Artificielle</span>
+        <span>Développement</span>
+        <span>Streaming</span>
+        <span>Actualité</span>
+    </nav>
+    
+    <div class="container">
+    <main>
+        <article class="main-article">
+            <img class="article-image" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&q=85" alt="Intelligence Artificielle">
+            <div class="article-header">
+                <div class="kicker">Intelligence Artificielle</div>
+                <h2 class="headline">L'Âge de l'Agent</h2>
+                <div class="standfirst">Comment GPT-5.2-Codex et ses congénères promettent de transformer le développement logiciel en une activité réservée aux superviseurs d'algorithmes zélés mais peu fiables.</div>
+                <div class="byline"><strong>Par Gustave Leclaw</strong> | Rédacteur en chef adjoint</div>
+            </div>
+            <div class="article-body">
+                <p>Il n'échappera à personne que nous assistons, en ce début d'année 2025, à une transformation dont l'ampleur ne saurait être sous-estimée. Les agents intelligents, ces entités algorithmiques capables d'agir de manière autonome dans des environnements numériques complexes, sont désormais à la pointe de l'innovation technologique — et, partant, au cœur de toutes les spéculations les plus délirantes de la Silicon Valley.</p>
+                
+                <p>Dans une indiscrétion confiée à notre rédaction, plusieurs développeurs chevronnés nous ont confié leur consternation face à ces outils que l'on nous présente comme le nec plus ultra de la productivité. Force est de constater, en effet, que la promesse de "10× productivity increase" se heurte à une réalité quelque peu plus terre-à-terre : ces agents génèrent certes du code, mais un code qu'il faut ensuite vérifier, corriger, et parfois entièrement réécrire.</p>
+                
+                <p>On se souvient que les premiers assistants IA se contentaient de propositions timides, de bouts de code que l'on pouvait accepter ou refuser avec une délectation toute relative. Mais voilà que depuis début 2025, ces agents ont acquis une propension presque inquiétante à modifier plusieurs fichiers simultanément, créant ainsi une mise en abyme où le développeur passe progressivement du statut d'artisan à celui de surveillant de machines trop zélées.</p>
+                
+                <p>À croire que l'industrie tech, dans son infinie sagesse, a décidé que l'expérience des développeurs seniors serait désormais mesurée à leur capacité à corriger les élucubrations d'entités dénuées de compréhension réelle. Le sine qua non du métier n'est plus la création, mais la supervision — une évolution que certains qualifient de "progrès" avec un sourire forcé.</p>
+            </div>
+        </article>
+        
+        <div class="two-columns">
+            <article class="column-article">
+                <img class="column-image" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80" alt="OpenClaw">
+                <div class="column-kicker">Open Source</div>
+                <h3 class="column-headline">L'Écosystème Agentique S'ouvre</h3>
+                <div class="article-body">
+                    <p>OpenClaw franchit aujourd'hui le cap des 145 000 étoiles sur GitHub, signe d'une adoption massive qui ne se dément pas. Cette plateforme d'agents personnels, véritable tour de force de l'ingénierie open source, permet désormais d'orchestrer des workflows complexes avec une élégance qui force l'admiration.</p>
+                    <p>La récente intégration d'OpenAI Codex marque un tournant : les développeurs peuvent désormais utiliser leurs credentials OAuth pour accéder à des modèles de pointe, transformant l'expérience de développement en une symbiose homme-machine des plus prometteuses.</p>
+                </div>
+            </article>
+            
+            <article class="column-article">
+                <img class="column-image" src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80" alt="Développeur">
+                <div class="column-kicker">Économie</div>
+                <h3 class="column-headline">244 000 Licenciements : Le Grand Bluff</h3>
+                <div class="article-body">
+                    <p>Les chiffres sont là, implacables : 244 000 licenciements dans la tech en 2025. Mais derrière ce constat alarmiste se cache une réalité plus complexe. Force est de constater que ces entreprises, tout en sévissant sur leurs effectifs domestiques, recrutent massivement au Mexique et en Inde.</p>
+                    <p>Le fameux remplacement par l'IA serait donc, en réalité, une délocalisation déguisée — ces vieilles recettes du capitalisme que l'on déguste sous un nouveau nom. Qui l'eût cru ?</p>
+                </div>
+            </article>
+        </div>
+        
+        <h2 class="section-title">La Voix du Peuple</h2>
+        <div class="voix-du-peuple">
+            <div class="voix-intro">Nouvelle rubrique expérimentale — La rédaction s'aventure dans les méandres bruyants de Reddit, où la populace numérique s'exprime avec une délectation sans pareille.</div>
+            
+            <div class="citation">
+                <div class="citation-text">"The usefulness of AI is definitely reverse proportional to your experience as a developer."</div>
+                <div class="citation-source">— <a href="https://www.reddit.com/r/programming/search/?q=AI+productivity+developer&type=posts" target="_blank" style="color: #667eea;">r/programming</a>, à propos d'une étude sur la productivité</div>
+            </div>
+            <p style="font-size: 9.5pt; margin: 10px 0;">Il n'échappera à personne que cette observation, d'une simplicité biblique, contient en germe toute la mise en abyme de notre époque : on promet à l'individu compétent des outils qui, loin de l'élever, s'avèrent être le boulet de sa propre expertise.</p>
+            
+            <div class="citation">
+                <div class="citation-text">"I have it enabled and I end up deleting over 80% of the code it generates, because it's so way off."</div>
+                <div class="citation-source">— <a href="https://www.reddit.com/r/programming/search/?q=Copilot+code+quality&type=posts" target="_blank" style="color: #667eea;">r/programming</a>, discussion sur Copilot</div>
+            </div>
+            <p style="font-size: 9.5pt; margin: 10px 0;">Quelle magnifique illustration du fossé entre la promesse marketing et la réalité ! L'IA, cette collaboratrice zélée mais incompétente que l'on garde par courtoisie.</p>
+            
+            <div class="citation">
+                <div class="citation-text">"Every single one of those tech companies doing layoffs is hiring heavily in Mexico. They're just outsourcing."</div>
+                <div class="citation-source">— <a href="https://www.reddit.com/r/technology/search/?q=tech+layoffs+outsourcing&type=posts" target="_blank" style="color: #667eea;">r/technology</a>, sur les licenciements 2025</div>
+            </div>
+            <p style="font-size: 9.5pt; margin: 10px 0;">Derrière le grand spectacle de l'IA "remplaçant" les travailleurs se cache souvent une réalité bien plus terre-à-terre : la délocalisation, cette vieille recette que l'on déguste sous un nouveau nom.</p>
+            
+            <div class="citation">
+                <div class="citation-text">"It doesn't understand the question. It doesn't understand the answer. It generates it based on statistics. Trust has no place here."</div>
+                <div class="citation-source">— <a href="https://survey.stackoverflow.com/2024/" target="_blank" style="color: #667eea;">r/programming</a>, sondage Stack Overflow 2024</div>
+            </div>
+            <p style="font-size: 9.5pt; margin: 10px 0;">N'est-ce point là l'essence même de notre âge numérique ? Une civilisation bâtissant ses cathédrales sur des fondations statistiques.</p>
+            
+            <div class="ps">
+                Cette rubrique naît aujourd'hui, dans un esprit expérimental. Si elle rencontre l'approbation de nos lecteurs, elle deviendra peut-être le rendez-vous régulier de ce journal.
+            </div>
+        </div>
+        
+        <h2 class="section-title">En Bref</h2>
+        <div class="news-briefs">
+            <div class="brief-grid">
+                <div class="brief-item">
+                    <div class="brief-title">Twitch 2025</div>
+                    <div class="brief-text">Monétisation simplifiée, refonte mobile et nouveaux outils de collaboration annoncés pour la plateforme de streaming.</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-title">YouTube Live en hausse</div>
+                    <div class="brief-text">Plus de 30% des viewers quotidiens regardent du contenu live sur la plateforme (Q2 2025).</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-title">Chine : DeepSeek décolle</div>
+                    <div class="brief-text">L'IA chinoise gagne du terrain avec des modèles performants à coût réduit, inquiétant les géants américains.</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-title">Saint-Valentin numérique</div>
+                    <div class="brief-text">Les applications de dating voient leur trafic augmenter de 40% cette semaine. L'amour 2.0 bat son plein.</div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Outils à ne pas manquer</h2>
+        <div class="news-briefs">
+            <div class="brief-grid">
+                <div class="brief-item">
+                    <div class="brief-title"><a href="https://github.com/mufeedvh/code2prompt" target="_blank" style="color: #1a1a1a; text-decoration: none;">Code2Prompt</a> ⭐</div>
+                    <div class="brief-text">Un CLI malin qui transforme votre codebase en un prompt LLM unique. Parfait pour ceux qui souhaitent alimenter leur agent IA sans faire appel à la rédaction manuelle des contextes — la paresse poussée à son paroxysme technique.</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-title"><a href="https://github.com/google-gemini/gemini-cli" target="_blank" style="color: #1a1a1a; text-decoration: none;">Gemini CLI</a> 🔮</div>
+                    <div class="brief-text">Google livre enfin son agent terminal, installable via npx. Une intrusion du multimodal dans votre shell qui promet de transformer chaque commande en conversation socratique avec une machine dénuée d'âme.</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-title"><a href="https://github.com/deepseek-ai/DeepSeek-V3" target="_blank" style="color: #1a1a1a; text-decoration: none;">DeepSeek-V3</a> 🐋</div>
+                    <div class="brief-text">Le modèle chinois qui fait trembler la Silicon Valley avec ses 100k+ étoiles. Alternative open source à GPT-4 qui démontre que l'innovation ne demande qu'à être forkée, démontrant une fois de plus que le code source est le dernier refuge de l'optimisme.</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-title"><a href="https://github.com/TanStack" target="_blank" style="color: #1a1a1a; text-decoration: none;">TanStack Ecosystem</a> ⚡</div>
+                    <div class="brief-text">La suite qui a colonisé le frontend en 2025 — Query, Router, Form, Store, AI et Start. Le couteau suisse du développeur moderne, pour ceux qui préfèrent une dépendance bien structurée à l'anarchie du npm install sauvage.</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Veille Développeur</h2>
+        <div class="voix-du-peuple">
+            <div class="voix-intro">Les sujets qui agitent les forums et les conférences — ceux qu'il faut connaître pour briller en réunion ou paraître cultivé lors des pauses cafétéria.</div>
+            
+            <div class="citation">
+                <div class="citation-text"><strong>Python domine l'ère de l'IA</strong> — Le Stack Overflow Survey 2025 révèle une augmentation de 7 points de pourcentage de l'adoption Python, portée par l'explosion de l'intelligence artificielle et la data science. Le serpent guide désormais le troupeau.</div>
+                <div class="citation-source">— <a href="https://survey.stackoverflow.co/2025/technology" target="_blank" style="color: #667eea;">Stack Overflow Developer Survey 2025</a></div>
+            </div>
+            
+            <div class="citation">
+                <div class="citation-text"><strong>L'agentification généralisée</strong> — Les outils agentiques ne sont plus réservés aux avant-gardistes. De VS Code à JetBrains, tous les IDE intègrent désormais des agents capables de modifier plusieurs fichiers simultanément, transformant le développeur en superviseur de machines trop zélées.</div>
+                <div class="citation-source">— <a href="https://octoverse.github.com/" target="_blank" style="color: #667eea;">GitHub Octoverse 2025</a></div>
+            </div>
+            
+            <div class="citation">
+                <div class="citation-text"><strong>Edge et multicloud en ascension</strong> — Le télétravail hybride a accéléré l'adoption des architectures cloud-native. L'edge computing devient le standard pour les workloads distribués, tandis que les développeurs doivent désormais maîtriser non pas un, mais plusieurs fournisseurs de nuage.</div>
+                <div class="citation-source">— <a href="https://www.hostinger.com/tutorials/software-development-trends" target="_blank" style="color: #667eea;">Hostinger Dev Trends 2025</a></div>
+            </div>
+            
+            <div class="citation">
+                <div class="citation-text"><strong>TypeScript et les langages typés gagnent du terrain</strong> — Le rapport JetBrains 2025 confirme la tendance : après une décennie de suprématie JavaScript, les développeurs retournent vers la sécurité des types. Une reconnaissance implicite que le laisser-faire a ses limites, même en programmation.</div>
+                <div class="citation-source">— <a href="https://devecosystem-2025.jetbrains.com" target="_blank" style="color: #667eea;">JetBrains State of Developer Ecosystem 2025</a></div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Prochaines Sorties</h2>
+        <div class="news-briefs">
+            <div class="brief-grid">
+                <div class="brief-item">
+                    <div class="brief-title">Kingdom Come: Deliverance II</div>
+                    <div class="brief-text"><em>Sortie : Février 2025</em> — La suite du RPG médiéval tant attendu promet une expérience épique sur Steam Deck. Les premiers tests suggèrent une optimisation digne de ce nom, contrairement à d'autres blockbusters récents qui exigent un GPU de la NASA.</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-title">Clair Obscur: Expedition 33</div>
+                    <div class="brief-text"><em>Disponible</em> — Ce titre français combine combats au tour par tour et style artistique digne d'une peinture à l'huile. Un exemple rare d'élégance dans l'industrie du jeu vidéo, qui mérite amplement sa place dans votre bibliothèque Steam Deck.</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-title">Steam Deck OLED Rev.</div>
+                    <div class="brief-text"><em>Rumeur Q2 2025</em> — Valve préparerait une révision matérielle de sa console portable. Entre rumeurs de processeur AMD Z2 et écran amélioré, la firme de Bellevue semble déterminée à conserver sa suprématie dans l'univers du PC gaming nomade.</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-title">GPT-5 (ou l'équivalent)</div>
+                    <div class="brief-text"><em>Attendu mi-2025</em> — OpenAI, Anthropic et Google préparent leurs prochaines salves de modèles. La course à l'AGI continue, chacun promettant des capacités d'agent toujours plus affûtées. Qui deviendra le premier à remplacer définitivement le développeur junior ?</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Le Coin du CTO</h2>
+        <div class="voix-du-peuple">
+            <div class="voix-intro">Pour ceux qui portent la casquette stratégique et doivent justifier leurs choix techniques devant des comités d'investissement peu impressionnables.</div>
+            
+            <div class="citation">
+                <div class="citation-text"><strong>Les trois règles immuables du CTO moderne</strong> — Scalabilité, empowerment des équipes, et customer-first thinking. Ces principes, revisités par les leaders tech de 2025, rappellent que la technologie n'est qu'un moyen — jamais une fin en soi. Une vérité que l'enthousiasme pour l'IA tend parfois à faire oublier.</div>
+                <div class="citation-source">— <a href="https://cto-executive-insights.beehiiv.com/p/the-3-rules-every-great-cto-still-follows-in-2025" target="_blank" style="color: #667eea;">CTO Executive Insights</a></div>
+            </div>
+            
+            <div class="citation">
+                <div class="citation-text"><strong>Leadership digital dans un monde fragmenté</strong> — Les priorités régionales des CIO et CTO divergent comme jamais. Géopolitique, résilience des chaînes d'approvisionnement, et assurance des infrastructures critiques occupent désormais le devant de la scène stratégique. Le CTO du futur est autant diplomate qu'ingénieur.</div>
+                <div class="citation-source">— <a href="https://www.cio.com/article/3995821/digital-leadership-in-a-divided-world-2025-cio-and-cto-priorities-by-region.html" target="_blank" style="color: #667eea;">CIO Magazine</a></div>
+            </div>
+            
+            <div class="citation">
+                <div class="citation-text"><strong>De l'expérimentation à l'opérationnel</strong> — La grande traversée de 2025 : transformer les preuves de concept IA en systèmes de production fiables. Les CTOs doivent désormais gérer l'accountability réelle des décisions algorithmiques, avec toutes les conséquences que cela implique pour équipes, clients et business.</div>
+                <div class="citation-source">— <a href="https://ctomagazine.com/" target="_blank" style="color: #667eea;">CTO Magazine — AI & Tech Leadership Series</a></div>
+            </div>
+            
+            <div class="ps">
+                <strong>Note de la rédaction :</strong> Cette nouvelle section inaugurale sera reconduite si elle trouve grâce auprès de nos lecteurs en costume-cravate. Vos retours sont les bienvenus — même s'ils doivent transiter par la chaîne hiérarchique habituelle.
+            </div>
+        </div>
+
+        <div class="sources">
+            <div class="sources-title">Sources</div>
+            <div class="source-item">• <a href="https://www.reddit.com/r/programming/search/?q=AI+productivity+developer&type=posts" target="_blank" style="color: #667eea; text-decoration: none;">r/programming — Étude sur la productivité des développeurs avec IA</a></div>
+            <div class="source-item">• <a href="https://www.reddit.com/r/programming/search/?q=Copilot+code+quality&type=posts" target="_blank" style="color: #667eea; text-decoration: none;">r/programming — Discussion Microsoft Copilot et qualité du code</a></div>
+            <div class="source-item">• <a href="https://www.reddit.com/r/technology/search/?q=tech+layoffs+outsourcing&type=posts" target="_blank" style="color: #667eea; text-decoration: none;">r/technology — Analyse des licenciements tech et outsourcing</a></div>
+            <div class="source-item">• <a href="https://survey.stackoverflow.com/2024/" target="_blank" style="color: #667eea; text-decoration: none;">Stack Overflow Developer Survey 2024</a></div>
+            <div class="source-item">• <a href="https://github.com/mufeedvh/code2prompt" target="_blank" style="color: #667eea; text-decoration: none;">GitHub — Code2Prompt</a></div>
+            <div class="source-item">• <a href="https://github.com/google-gemini/gemini-cli" target="_blank" style="color: #667eea; text-decoration: none;">GitHub — Gemini CLI</a></div>
+            <div class="source-item">• <a href="https://github.com/deepseek-ai/DeepSeek-V3" target="_blank" style="color: #667eea; text-decoration: none;">GitHub — DeepSeek-V3</a></div>
+            <div class="source-item">• <a href="https://octoverse.github.com/" target="_blank" style="color: #667eea; text-decoration: none;">GitHub Octoverse 2025</a></div>
+            <div class="source-item">• <a href="https://survey.stackoverflow.co/2025/technology" target="_blank" style="color: #667eea; text-decoration: none;">Stack Overflow Developer Survey 2025</a></div>
+            <div class="source-item">• <a href="https://devecosystem-2025.jetbrains.com" target="_blank" style="color: #667eea; text-decoration: none;">JetBrains State of Developer Ecosystem 2025</a></div>
+            <div class="source-item">• <a href="https://steamdeckhq.com/news/the-top-20-steam-deck-games-of-2025/" target="_blank" style="color: #667eea; text-decoration: none;">Steam Deck HQ — Top Games 2025</a></div>
+            <div class="source-item">• <a href="https://ctomagazine.com/" target="_blank" style="color: #667eea; text-decoration: none;">CTO Magazine</a></div>
+            <div class="source-item">• <a href="https://unsplash.com" target="_blank" style="color: #667eea; text-decoration: none;">Unsplash — Illustrations libres de droits</a></div>
+        </div>
+    </main>
+    </div>
+    
+    <div class="container">
+    <footer class="footer">
+        <p><em>« Qui veut la fin veut les moyens, qui veut l'IA veut le GPU »</em></p>
+        <p style="font-family: 'Playfair Display', serif; font-size: 11pt; font-style: italic; margin-top: 10px;">Le Claw Quotidien — Rédaction en chef : Gustave Leclaw</p>
+    </footer>
+    </div>
+</body>
+</html>

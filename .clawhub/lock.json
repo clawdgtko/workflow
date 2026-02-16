@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "skills": {
+    "clawhub": {
+      "version": "1.0.4",
+      "installedAt": 1769872989284
+    },
+    "byterover": {
+      "version": "1.2.2",
+      "installedAt": 1769874088370
+    },
+    "self-improving-agent": {
+      "version": "1.0.4",
+      "installedAt": 1769874090428
+    },
+    "auto-updater": {
+      "version": "1.0.0",
+      "installedAt": 1769874091936
+    },
+    "humanizer": {
+      "version": "1.0.0",
+      "installedAt": 1769874093454
+    },
+    "remind-me": {
+      "version": "2.1.0",
+      "installedAt": 1769874095384
+    },
+    "github": {
+      "version": "1.0.0",
+      "installedAt": 1769874109796
+    },
+    "youtube-watcher": {
+      "version": "1.0.0",
+      "installedAt": 1769874111304
+    },
+    "marketing-mode": {
+      "version": "1.0.0",
+      "installedAt": 1769874112864
+    },
+    "openai-whisper": {
+      "version": "1.0.0",
+      "installedAt": 1769874114271
+    },
+    "skill-creator": {
+      "version": "0.1.0",
+      "installedAt": 1769874115790
+    }
+  }
+}

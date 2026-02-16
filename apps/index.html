@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apps Clawd - Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d4ff, #7b68ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 40px;
+        }
+        .app-grid {
+            display: grid;
+            gap: 20px;
+        }
+        .app-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .app-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-3px);
+            border-color: #00d4ff;
+        }
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .app-icon {
+            font-size: 2rem;
+        }
+        .app-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .app-desc {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .app-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            font-size: 0.8rem;
+        }
+        .tag {
+            padding: 4px 12px;
+            border-radius: 12px;
+            background: rgba(0,212,255,0.1);
+            color: #00d4ff;
+        }
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff88;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        .empty-state .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Apps Clawd</h1>
+        <p class="subtitle">Dashboard des applications créées</p>
+        
+        <div class="app-grid">
+            <a href="stargate-atlantis-guide.html" class="app-card">
+                <div class="app-header">
+                    <span class="app-icon">🌌</span>
+                    <span class="app-title">Stargate Atlantis Guide</span>
+                </div>
+                <p class="app-desc">Guide des épisodes avec filtres - sait lesquels regarder et lesquels sauter</p>
+                <div class="app-meta">
+                    <span class="tag">HTML</span>
+                    <span class="tag">Offline</span>
+                    <div class="status">
+                        <div class="status-dot"></div>
+                        <span>Actif</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Template pour futures apps -->
+            <div class="empty-state">
+                <div class="icon">📦</div>
+                <p>D'autres apps arriveront bientôt...</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

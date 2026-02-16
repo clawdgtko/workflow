@@ -1,0 +1,20 @@
+name = "apps-gtworkspace"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# NOTE: To use Config Editor with persistence, create these resources:
+# 1. D1 Database: wrangler d1 create clawd-config
+# 2. R2 Bucket: Enable R2 in Cloudflare dashboard, create bucket "clawd-config-files"
+# Then uncomment the bindings below and update database_id
+
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "clawd-config"
+# database_id = "your-database-id-here"
+
+# [[r2_buckets]]
+# binding = "CONFIG_BUCKET"
+# bucket_name = "clawd-config-files"
+
+# Uncomment to add custom domain
+# routes = [{ pattern = "apps.tondomaine.com", custom_domain = true }]

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Briefing - dimanche 15 février 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        dark: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .hot-badge {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .7; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-2">Daily Briefing</h1>
+                    <p class="text-xl text-white/90">Grégoire</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-right">
+                    <p class="text-2xl font-semibold">dimanche 15 février 2026</p>
+                    <p class="text-white/80">31 articles</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Legend -->
+        <div class="bg-white rounded-lg shadow-sm p-4 mb-8">
+            <div class="flex flex-wrap gap-4 text-sm">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🤖</span>
+                    <span class="font-medium">IA</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">💻</span>
+                    <span class="font-medium">Dev</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🚀</span>
+                    <span class="font-medium">Startup</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🔧</span>
+                    <span class="font-medium">Outils</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="space-y-8">
+            
+      <section class="mb-10">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+          <span class="text-3xl">🔧</span>
+          <span>Outils</span>
+          <span class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full">5</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">GitHub Trending</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://github.com/minio/minio" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              minio/minio
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">MinIO est un magasin d'objets haute performance compatible S3, open source sous licence GNU AGPLv3. (Langage : Go)</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 60 296</span>
+            
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">GitHub Trending</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              ChromeDevTools/chrome-devtools-mcp
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Chrome DevTools pour les agents de codage (Langage : TypeScript)</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 25 171</span>
+            
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">GitHub Trending</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://github.com/tambo-ai/tambo" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              tambo-ai/tambo
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Kit de développement logiciel Generative UI pour React (Langage : TypeScript)</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 9 834</span>
+            
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">GitHub Trending</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://github.com/rowboatlabs/rowboat" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              rowboatlabs/rowboat
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Collègue IA open source, avec mémoire (Langage : TypeScript)</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 6 288</span>
+            
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">GitHub Trending</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://github.com/SynkraAI/aios-core" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              SynkraAI/aios-core
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Synkra AIOS : AI-Orchestrated System for Full Stack Development - Core Framework v4.0 (Langage : JavaScript)</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 653</span>
+            
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+        </div>
+      </section>
+    
+      <section class="mb-10">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+          <span class="text-3xl">💻</span>
+          <span>Dev</span>
+          <span class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full">7</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/webdev</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://i.redd.it/7cfsq826nijg1.png" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              Un premier site personnel très débutant.
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">[Lien](https://spatesite.neocities.org/)</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 530</span>
+            <span class="text-xs text-gray-500">💬 125</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/programming</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://lwn.net/SubscriberLink/1057561/bddc1e61152fadf6/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              Git évolutif pour la prochaine décennie
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Lien externe partagé sur Reddit avec 356 votes positifs et 178 commentaires</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 356</span>
+            <span class="text-xs text-gray-500">💬 178</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/webdev</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.reddit.com/r/webdev/comments/1r4zwub/open_source_developers_i_just_want_to_say_thank/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              Développeurs open source : Je veux juste vous dire MERCI.  À vous tous.
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Je ne peux rien dire d'autre, et ce n'est pas suffisant. Merci de m'avoir laissé expérimenter des outils et des logiciels super innovants.   
+  
+Je viens d'avoir cette prise de conscience aujourd'hui et cela a rempli mon cœur de gratitude.  Vous êtes juste de bons êtres humains, point final.  Je suis fier d'être ingénieur logiciel et ...</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 148</span>
+            <span class="text-xs text-gray-500">💬 16</span>
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/programming</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://medium.com/@nik6/a-deep-dive-into-classloader-contention-in-java-a0415039b0c1" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              Une ligne de code, 102 threads bloqués
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">A rédigé l'enquête complète avec les décharges de threads et l'analyse des sources JDK ici : [medium.com/@ nik6/a-deep-dive-into-classloader-contention-in-java-a0415039b0c1](http://medium.com/ @nik6/a-deep-dive-into-classloader-contention-in-java-a0415039b0c1)</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 115</span>
+            <span class="text-xs text-gray-500">💬 19</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/webdev</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.reddit.com/gallery/1r4syu5" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              j'adorerais participer à mon nouveau site Web/portfolio !
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">salut r/webdev !
+
+je suis concepteur et développeur web/iOS/macOS depuis environ trois ans maintenant, et j'ai un site officiel depuis environ un an et demi, à [owen.uno](https://owen.uno). pendant ce temps, j'ai considérablement repensé le site au moins quatre fois (j'ai un peu perdu le compte lol). dans ce nouveau design, j'ai simplifié un...</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 112</span>
+            <span class="text-xs text-gray-500">💬 67</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/programming</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://brandonli.net/spectra/doc/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              Rendu du spectre visible
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Lien externe partagé sur Reddit avec 94 votes positifs et 4 commentaires</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 94</span>
+            <span class="text-xs text-gray-500">💬 4</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/programming</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://addyosmani.com/blog/next-two-years/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              The Next Two Years of Software Engineering
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Lien externe partagé sur Reddit avec 1 votes positifs et 1 commentaires</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 1</span>
+            <span class="text-xs text-gray-500">💬 1</span>
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+        </div>
+      </section>
+    
+      <section class="mb-10">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+          <span class="text-3xl">🤖</span>
+          <span>IA</span>
+          <span class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full">16</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Hacker News</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://aimilios.bearblog.dev/reverse-engineering-sleep-mask/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              Mon masque de sommeil intelligent transmet les ondes cérébrales des utilisateurs à un courtier MQTT ouvert
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Article tendance sur Hacker News avec 417 points et 197 commentaires</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 417</span>
+            <span class="text-xs text-gray-500">💬 197</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/LocalLLaMA</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://v.redd.it/swybh9pdaijg1" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              KaniTTS2 — modèle TTS 400M open source avec clonage vocal, fonctionne en VRAM de 3 Go. Code de préentraînement inclus.
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Bonjour à tous, nous venons d'ouvrir KaniTTS2 - un modèle de synthèse vocale conçu pour les cas d'utilisation conversationnels en temps réel.
+
+\## Modèles :
+
+Multilingue (anglais, espagnol) et spécifique à l'anglais avec des accents locaux. La prise en charge des langues s'étend activement - plus de langues à venir dans les futures mises à jour
+
+\## Specs
+
+\...</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 376</span>
+            <span class="text-xs text-gray-500">💬 77</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/artificial</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.axios.com/2026/02/13/anthropic-claude-maduro-raid-pentagon" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              L'utilisation de Claude par le Pentagone pendant le raid de Maduro déclenche une querelle anthropique
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">L'armée américaine a utilisé le modèle d'IA d'Anthropic [Claude](https://www.axios.com/2026/01/21/google-gemini-ai-chatgpt-claude-openai) pendant l'opération pour capturer [Nicolás Maduro] du Venezuela (https://www.axios.com/2026/01/03/maduro-capture-trump-venezuela-operation), deux sources connaissant le SIT...</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 326</span>
+            <span class="text-xs text-gray-500">💬 47</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Hacker News</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://k7r.eu/i-love-the-work-of-the-archwiki-maintainers/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              J'adore le travail des responsables ArchWiki
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Article tendance sur Hacker News avec 282 points et 47 commentaires</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 282</span>
+            <span class="text-xs text-gray-500">💬 47</span>
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/artificial</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://fortune.com/2026/02/13/when-will-ai-kill-white-collar-office-jobs-18-months-microsoft-mustafa-suleyman/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              Le chef de l'IA de Microsoft lui donne 18 mois pour que tout le travail des cols blancs soit automatisé par l'IA
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Lien externe partagé sur Reddit avec 121 votes positifs et 218 commentaires</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 121</span>
+            <span class="text-xs text-gray-500">💬 218</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/LocalLLaMA</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.reddit.com/r/LocalLLaMA/comments/1r50ohq/qwen3_coder_next_speedup_with_latest_llamacpp/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              Prochaine accélération du codeur Qwen3 avec le dernier Llama.cpp
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">On dirait qu'il est sorti il y a quelques heures à peine.  Auparavant, je recevais 80 jetons maximum sur l'un ou l'autre de mes GPU, quelle que soit la combinaison.
+
+Maintenant, j'ai plus de 110ans en double et plus de 130ans sur mon RTX Pro
+
+RP :
+https://github.com/ggml-org/llama.cpp/pull/19375
+
+Mettez à jour votre llama.cpp.
+
+Modifier : Ceci est pour les appareils CUDA.
+
+
+Previ...</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 106</span>
+            <span class="text-xs text-gray-500">💬 27</span>
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/LocalLLaMA</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.reddit.com/r/LocalLLaMA/comments/1r569eb/psa_nvidia_dgx_spark_has_terrible_cuda_software/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              PSA : NVIDIA DGX Spark a une terrible compatibilité CUDA et logicielle ; et semble être une puce de jeu portable.
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">J'ai passé la semaine dernière à expérimenter le DGX Spark et je suis sur le point de le retourner. Bien que j'aie compris les limites de la bande passante mémoire et des performances, j'aime l'écosystème CUDA et j'étais prêt à payer la prime. Malheureusement, mes expériences ont été assez médiocres, et je soupçonne que c'est Act...</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 56</span>
+            <span class="text-xs text-gray-500">💬 20</span>
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">The Verge</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.theverge.com/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              The homepageThe VergeThe Verge logo.
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Actualités technologies et IA</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 50</span>
+            
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">The Verge</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.theverge.com/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              The VergeThe Verge logo.
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Actualités technologies et IA</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 50</span>
+            
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">The Verge</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.theverge.com/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              The homepageThe VergeThe Verge logo.
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Actualités technologies et IA</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 50</span>
+            
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/MachineLearning</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.reddit.com/r/MachineLearning/comments/1r4umpo/d_icml_assigned_me_a_paper_that_i_reviewed_in_iclr/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              [D] ICML assigned me a paper that I reviewed in ICLR
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Basically titles says it all... I gave the paper a 6 in ICLR, but it ended up being rejected. Just wondering if this is normal? Should I review the paper and pretend it's my first time reading it?
+
+Btw, I'm not an expert in that field; the topic is from one of my collaborations.</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 42</span>
+            <span class="text-xs text-gray-500">💬 15</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/MachineLearning</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.reddit.com/r/MachineLearning/comments/1r4tnv4/d_average_number_of_interviews_to_get_a_job_us/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              [D] Average Number of Interviews to Get a Job (US)
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Hi all,
+
+Do you have a guess of what is the average number of interviews people make until getting a job offer in ML in the US? I made 23 interviews in the last \~8 months without an offer. I don't know if they find my experience outdated, or if my background is actually okay but they keep constantl...</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 15</span>
+            <span class="text-xs text-gray-500">💬 24</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/MachineLearning</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.reddit.com/r/MachineLearning/comments/1r58385/r_acl_2026_is_the_limitations_sections_counted/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              [R] ACL 2026: Is the limitations sections counted against the 6 page limit for industry track?
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">We are working on a manuscript for ACL 2026 in industry track. The cfp states that:
+
+Length and appendices: Industry Track papers cannot exceed 6 pages in length (excluding ethical considerations and references).
+
+And then:
+
+Final version: Accepted papers will be given one additional page of content...</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 2</span>
+            
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/artificial</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.reddit.com/r/artificial/comments/1r4wnlo/we_have_been_building_and_working_on_a_local_ai/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              We have been building and working on a local AI with memory and persistence
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">We have built a local model running on a Mac Studio M3 Ultra, 32-core CPU, 80-core GPU, 32-core
+
+Neural Engine, 512GB unified memory. 
+
+With a 5-tiered memory architecture that can be broken down as follows:
+
+Working memory - This keeps the immediate conversational context. 
+
+Vector Store - Semantic...</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 1</span>
+            <span class="text-xs text-gray-500">💬 3</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/artificial</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.reddit.com/r/artificial/comments/1r4tbnj/i_built_a_traffic_light_system_for_ai_agents_so/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              I built a "Traffic Light" system for AI Agents so they don't corrupt each other (Open Source)
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Hey everyone,
+
+I’m a backend developer with a background in fintech. Lately, I’ve been experimenting with multi-agent systems, and one major issue I kept running into was **collision**.
+
+When you have multiple agents (or even one agent doing complex tasks) accessing the same files, APIs, or context,...</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 1</span>
+            <span class="text-xs text-gray-500">💬 8</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Reddit r/artificial</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://www.reddit.com/r/artificial/comments/1r4ybm7/it_isnt_the_tool_but_the_hands_why_the_ai/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              It isn't the tool, but the hands: why the AI displacement narrative gets it backwards
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">*Responding to Matt Shumer's "Something Big Is Happening" piece that's been circulating.*
+
+The pace of change is real, but the "just give it a prompt" framing is self-defeating. If the prompt is all that matters, then knowing what to build and understanding the problem deeply matters MORE. Building ...</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            
+            <span class="text-xs text-gray-500">💬 12</span>
+          </div>
+          <span class="text-xs text-gray-400">14/02/2026</span>
+        </div>
+      </article>
+    
+        </div>
+      </section>
+    
+      <section class="mb-10">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
+          <span class="text-3xl">🚀</span>
+          <span>Startup</span>
+          <span class="bg-gray-200 text-gray-700 text-sm px-3 py-1 rounded-full">3</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Hacker News</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://medium.com/@shredlife/instagrams-url-blackhole-c1733e081664" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              URL Blackhole d'Instagram
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Article tendance sur Hacker News avec 164 points et 25 commentaires</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 164</span>
+            <span class="text-xs text-gray-500">💬 25</span>
+          </div>
+          <span class="text-xs text-gray-400">13/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Hacker News</span>
+            <span class="hot-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">🔥 HOT</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://github.com/alibaba/zvec" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              Zvec : une base de données vectorielle légère, rapide et en cours de traitement
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Article tendance sur Hacker News avec 129 points et 22 commentaires</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 129</span>
+            <span class="text-xs text-gray-500">💬 22</span>
+          </div>
+          <span class="text-xs text-gray-400">13/02/2026</span>
+        </div>
+      </article>
+    
+      <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover border border-gray-100 h-full flex flex-col">
+        <div class="p-6 flex-grow">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded">Hacker News</span>
+            
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+            <a href="https://flashpointarchive.org" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 transition-colors">
+              Flashpoint Archive – Over 200k web games and animations preserved
+            </a>
+          </h3>
+          <p class="text-gray-600 text-sm mb-4 line-clamp-3">Article tendance sur Hacker News avec 34 points et 9 commentaires</p>
+        </div>
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-1 rounded">⭐ 34</span>
+            <span class="text-xs text-gray-500">💬 9</span>
+          </div>
+          <span class="text-xs text-gray-400">15/02/2026</span>
+        </div>
+      </article>
+    
+        </div>
+      </section>
+    
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">Daily Briefing - Généré automatiquement le 15/02/2026 09:00:32</p>
+            <p class="text-gray-500 text-sm mt-2">Sources: Reddit, Hacker News, GitHub, TechCrunch, The Verge, Daily.dev</p>
+        </div>
+    </footer>
+</body>
+</html>

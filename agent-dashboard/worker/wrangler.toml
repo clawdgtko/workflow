@@ -1,0 +1,13 @@
+name = "agent-dashboard"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+[vars]
+JWT_SECRET = "change-me-in-production"
+
+[[kv_namespaces]]
+binding = "AGENTS_KV"
+id = "your-kv-namespace-id"
+
+[env.production]
+vars = { ADMIN_PASSWORD = "your-secure-password" }

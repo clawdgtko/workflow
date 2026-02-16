@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digest Tech - 14 Février 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e8e8e8;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .date {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.08);
+        }
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+        }
+        .emoji {
+            font-size: 1.3em;
+        }
+        .news-item {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        .news-title {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        .news-desc {
+            color: #b8b8b8;
+            font-size: 0.95em;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 0.9em;
+        }
+        .rocket {
+            font-size: 1.5em;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8em; }
+            .section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📰 Digest Tech</h1>
+            <div class="date">14 Février 2025</div>
+        </header>
+
+        <div class="section">
+            <div class="section-title"><span class="emoji">🤖</span> Intelligence Artificielle</div>
+            <div class="news-item">
+                <div class="news-title">Sommet de Paris pour l'action IA</div>
+                <div class="news-desc">Plus de <strong>40 000 personnes</strong> ont participé au Sommet pour l'action IA à Paris en février 2025. Un événement majeur pour la régulation et l'avenir de l'IA en Europe.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-title">Mistral AI lève 1,7 milliard €</div>
+                <div class="news-desc">Sur les 2,6 milliards € totaux de levées françaises en IA depuis mi-février, Mistral AI capte la majorité. La licorne française confirme son statut de leader européen.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-title">Données synthétiques : la nouvelle tendance</div>
+                <div class="news-desc">Approche majeure pour une IA plus rapide, moins chère et respectueuse de la vie privée. Nécessite cependant des standards de qualité rigoureux.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-title">Google AlphaGenome</div>
+                <div class="news-desc">L'IA s'empare de la santé avec des avancées majeures en génomique. Google continue de pousser les limites de l'IA scientifique.</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title"><span class="emoji">🔧</span> OpenClaw</div>
+            <div class="news-item">
+                <div class="news-title">145 000+ stars GitHub</div>
+                <div class="news-desc">Le projet continue sa croissance explosive avec 20 000+ forks. Wikipedia vient d'ajouter une page dédiée à OpenClaw.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-title">Intégration OpenAI Codex/Auth</div>
+                <div class="news-desc">Nouveau bridge OAuth pour la résolution de modèles. Les credentials Codex peuvent désormais être utilisés dans OpenClaw.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-title">Moltbook : Le réseau social des IA</div>
+                <div class="news-desc">Matt Schlicht lance Moltbook, un réseau social exclusif pour les agents IA. Viralité massive et adoption rapide.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-title">Adoption mondiale</div>
+                <div class="news-desc">Silicon Valley et Chine embarquent massivement. Version adaptée pour DeepSeek et les super-apps chinoises.</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title"><span class="emoji">💼</span> CTO & Développement</div>
+            <div class="news-item">
+                <div class="news-title">Zoom AI : Architecture fédérée</div>
+                <div class="news-desc">Zoom développe une intelligence agentique distribuée pour plus de précision et fiabilité à grande échelle.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-title">70% du code remplacé par l'IA</div>
+                <div class="news-desc">Témoignage du CTO d'AGO : les agents comme Cline modifient désormais plusieurs fichiers simultanément, révolutionnant le workflow dev.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-title">Guide du CTO : Scaling Tech Teams</div>
+                <div class="news-desc">Documentation d'architecture et diagrammes système comme fondations indispensables avant de scaler les équipes.</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title"><span class="emoji">📺</span> Streaming</div>
+            <div class="news-item">
+                <div class="news-title">Twitch 2025 : Nouveautés majeures</div>
+                <div class="news-desc">Monétisation simplifiée, outils de collaboration améliorés, refonte complète de l'app mobile et nouvelles interactions.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-title">YouTube Live en croissance</div>
+                <div class="news-desc">Plus de <strong>30% des viewers quotidiens</strong> regardent du contenu live sur YouTube (Q2 2025). La plateforme muscle son offre.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-title">Nouveaux formats hybrides</div>
+                <div class="news-desc">Intégration de formats TikTok-style et systèmes de monetisation mixtes (partie gratuite + exclusive payante).</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title"><span class="emoji">🌍</span> Actu Rapide</div>
+            <div class="news-item">
+                <div class="news-title">Conférence de Munich</div>
+                <div class="news-desc">Discours agressif du VP américain JD Vance devant les dirigeants européens. Tensions diplomatiques majeures.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-title">France : Affaires Bétharram & Narcotrafic</div>
+                <div class="news-desc">Affaire Bétharram et narcotrafic au cœur de l'actualité française. Débat sur la natalité et l'égalité femmes-hommes.</div>
+            </div>
+        </div>
+
+        <footer>
+            <span class="rocket">🚀</span><br>
+            Digest Tech généré automatiquement par OpenClaw<br>
+            <em>Pour Grégoire - 14 Février 2025</em>
+        </footer>
+    </div>
+</body>
+</html>

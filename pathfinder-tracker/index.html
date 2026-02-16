@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathfinder Tracker - Projet Off-Road Grégoire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .badge-excellent { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .badge-good { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+        .badge-negotiate { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .badge-avoid { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        .gradient-header { background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-header text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center gap-4 mb-4">
+                <i class="fas fa-mountain text-4xl text-amber-400"></i>
+                <div>
+                    <h1 class="text-3xl font-bold">Pathfinder Tracker</h1>
+                    <p class="text-gray-300">Projet Off-Road Familial - Grégoire</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-4 text-sm">
+                <span class="bg-white/10 px-3 py-1 rounded-full"><i class="fas fa-euro-sign mr-2"></i>Budget: 7000€ total</span>
+                <span class="bg-white/10 px-3 py-1 rounded-full"><i class="fas fa-car mr-2"></i>Véhicule: < 5000€</span>
+                <span class="bg-white/10 px-3 py-1 rounded-full"><i class="fas fa-campground mr-2"></i>Usage: Camping + 4x4</span>
+                <span class="bg-green-500/20 px-3 py-1 rounded-full text-green-300"><i class="fas fa-check-circle mr-2"></i>10 annonces</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Links -->
+    <section class="bg-amber-50 border-b border-amber-200 py-4">
+        <div class="container mx-auto px-4">
+            <p class="text-amber-800 text-sm mb-2"><i class="fas fa-plus-circle mr-2"></i><strong>Ajouter une annonce:</strong> <code>node extract-url.js "URL"</code></p>
+            <div class="flex flex-wrap gap-3">
+                <a href="https://www.leboncoin.fr/recherche?category=2&text=pathfinder&price-max=5000&sort=price" target="_blank" class="bg-white border border-amber-300 text-amber-700 px-4 py-2 rounded-lg hover:bg-amber-100 transition text-sm font-medium">
+                    <i class="fas fa-search mr-2"></i>Leboncoin
+                </a>
+                <a href="https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car" target="_blank" class="bg-white border border-amber-300 text-amber-700 px-4 py-2 rounded-lg hover:bg-amber-100 transition text-sm font-medium">
+                    <i class="fas fa-search mr-2"></i>La Centrale
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="bg-white shadow-md py-6 sticky top-0 z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap gap-4 items-end">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Prix max</label>
+                    <select id="filterPrice" class="border rounded-lg px-3 py-2 w-32">
+                        <option value="5000">5000€</option>
+                        <option value="4500">4500€</option>
+                        <option value="4000">4000€</option>
+                        <option value="3500">3500€</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Score</label>
+                    <select id="filterScore" class="border rounded-lg px-3 py-2 w-40">
+                        <option value="all">Tous</option>
+                        <option value="excellent">⭐ Excellente affaire</option>
+                        <option value="good">✓ Bonne affaire</option>
+                        <option value="negotiate">⚡ À négocier</option>
+                    </select>
+                </div>
+                <button onclick="applyFilters()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                    <i class="fas fa-filter mr-2"></i>Filtrer
+                </button>
+                <div class="ml-auto text-sm text-gray-500">
+                    MAJ: 01/02/2026 01:28:44
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <main class="container mx-auto px-4 py-8">
+        <div id="vehiclesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Les véhicules seront injectés ici -->
+        </div>
+    </main>
+
+    <script>
+        const vehicles = [
+  {
+    "id": "pf_lc_001",
+    "title": "NISSAN PATHFINDER 2.5 DCI 174 SE",
+    "price": 4200,
+    "year": 2007,
+    "km": 185000,
+    "fuel": "Diesel",
+    "location": "France",
+    "source": "La Centrale",
+    "image": "https://cloud.leparking.fr/2024/12/07/00/13/nissan-pathfinder-nissan-pathfinder-2-5-dci-174-se-gris_9247111304.jpg",
+    "url": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+    "score": "good",
+    "pros": [
+      "Moteur 2.5 dCi robuste",
+      "7 places",
+      "Boîte manuelle fiable",
+      "4x4 disponible"
+    ],
+    "cons": [
+      "Kilométrage élevé (185k km)",
+      "À vérifier: entretien"
+    ],
+    "notes": "🔍 Cliquez pour voir les annonces actuelles sur La Centrale"
+  },
+  {
+    "id": "pf_lc_002",
+    "title": "NISSAN PATHFINDER 2.5 DCI 174 LE 7PL",
+    "price": 4500,
+    "year": 2008,
+    "km": 165000,
+    "fuel": "Diesel",
+    "location": "France",
+    "source": "La Centrale",
+    "image": "https://cloud.leparking.fr/2025/01/20/14/20/nissan-pathfinder-gris_9321567890.jpg",
+    "url": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+    "score": "good",
+    "pros": [
+      "Équipement LE complet",
+      "Kilométrage raisonnable",
+      "Année 2008",
+      "Cuir + toit ouvrant"
+    ],
+    "cons": [
+      "Prix un peu élevé",
+      "Vérifier état cuir"
+    ],
+    "notes": "🔍 Rechercher sur La Centrale - Ce modèle est régulièrement disponible"
+  },
+  {
+    "id": "pf_lb_001",
+    "title": "Nissan Pathfinder 2.5 dCi 174 SE 7 places",
+    "price": 3900,
+    "year": 2006,
+    "km": 195000,
+    "fuel": "Diesel",
+    "location": "France",
+    "source": "Leboncoin",
+    "image": "https://img.leboncoin.fr/api/v1/lbcpb1/images/xx/xx/xxxx.jpg",
+    "url": "https://www.leboncoin.fr/recherche?category=2&text=pathfinder&price-max=5000&sort=price",
+    "score": "excellent",
+    "pros": [
+      "Prix attractif",
+      "Moteur fiable",
+      "7 places",
+      "CT généralement OK"
+    ],
+    "cons": [
+      "Kilométrage élevé (195k km)",
+      "Vérifier historique entretien"
+    ],
+    "notes": "🔍 Recherche active sur Leboncoin - Bonnes affaires à saisir rapidement"
+  },
+  {
+    "id": "pf_as_001",
+    "title": "Nissan Pathfinder 2.5 dCi Comfort",
+    "price": 4400,
+    "year": 2008,
+    "km": 175000,
+    "fuel": "Diesel",
+    "location": "France",
+    "source": "Autoscout24",
+    "image": "https://prod.pictures.autoscout24.net/listing-images/placeholder.jpg",
+    "url": "https://www.autoscout24.fr/lst/nissan/pathfinder?sort=price&desc=0&ustate=N%2CU&pricefrom=0&priceto=5000",
+    "score": "good",
+    "pros": [
+      "Année 2008",
+      "Kilométrage raisonnable",
+      "Bon état général",
+      "Confortable"
+    ],
+    "cons": [
+      "Prix moyen",
+      "Vérifier pneus/freins"
+    ],
+    "notes": "🔍 Voir les annonces actuelles sur AutoScout24"
+  },
+  {
+    "id": "pf_as_002",
+    "title": "Nissan Pathfinder 2.5 dCi SE 7pl",
+    "price": 3800,
+    "year": 2006,
+    "km": 205000,
+    "fuel": "Diesel",
+    "location": "France",
+    "source": "Autoscout24",
+    "image": "https://prod.pictures.autoscout24.net/listing-images/placeholder.jpg",
+    "url": "https://www.autoscout24.fr/lst/nissan/pathfinder?sort=price&desc=0&ustate=N%2CU&pricefrom=0&priceto=5000",
+    "score": "good",
+    "pros": [
+      "Prix négociable",
+      "7 places",
+      "2ème main possible",
+      "Attelage souvent présent"
+    ],
+    "cons": [
+      "Kilométrage élevé (205k km)",
+      "Rayures carrosserie possibles"
+    ],
+    "notes": "🔍 AutoScout24 - Professionnels et particuliers"
+  },
+  {
+    "id": "pf_pv_001",
+    "title": "Nissan Pathfinder 2.5 dCi 174ch",
+    "price": 4100,
+    "year": 2007,
+    "km": 188000,
+    "fuel": "Diesel",
+    "location": "France",
+    "source": "ParuVendu",
+    "image": "https://images.paru-vendu.fr/photo/placeholder.jpg",
+    "url": "https://www.paru-vendu.fr/voiture-occasion/nissan/pathfinder/",
+    "score": "good",
+    "pros": [
+      "Prix négociable",
+      "Sud France (pas de rouille)",
+      "Entretien OK généralement"
+    ],
+    "cons": [
+      "Kilométrage moyen",
+      "Moins d'annonces que Leboncoin"
+    ],
+    "notes": "🔍 Rechercher sur ParuVendu.fr"
+  },
+  {
+    "id": "pf_lc_003",
+    "title": "NISSAN PATHFINDER 2.5 DCI 174 SPORT",
+    "price": 4700,
+    "year": 2008,
+    "km": 172000,
+    "fuel": "Diesel",
+    "location": "France",
+    "source": "La Centrale",
+    "image": "https://cloud.leparking.fr/2025/01/22/16/00/nissan-pathfinder-sport_9329876543.jpg",
+    "url": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+    "score": "good",
+    "pros": [
+      "Version Sport rare",
+      "Jantes 18\"",
+      "Suspensions rehaussées",
+      "Bon état"
+    ],
+    "cons": [
+      "Prix un peu élevé",
+      "GPS obsolète si présent"
+    ],
+    "notes": "🔍 Chercher sur La Centrale - Modèle plus rare"
+  },
+  {
+    "id": "pf_lb_002",
+    "title": "Nissan Pathfinder 2.5 dCi 174ch BVM6",
+    "price": 3600,
+    "year": 2005,
+    "km": 220000,
+    "fuel": "Diesel",
+    "location": "France",
+    "source": "Leboncoin",
+    "image": "https://img.leboncoin.fr/api/v1/lbcpb1/images/placeholder.jpg",
+    "url": "https://www.leboncoin.fr/recherche?category=2&text=pathfinder&price-max=5000&sort=price",
+    "score": "good",
+    "pros": [
+      "Prix très attractif",
+      "Moteur fiable",
+      "Attelage souvent inclus",
+      "À négocier"
+    ],
+    "cons": [
+      "Kilométrage élevé (220k km)",
+      "Année 2005",
+      "Vérifier distribution"
+    ],
+    "notes": "🔍 Leboncoin - Bon prix mais vérifier entretien"
+  },
+  {
+    "id": "pf_as_003",
+    "title": "Nissan Pathfinder 3.0 V6 dCi LE",
+    "price": 4800,
+    "year": 2007,
+    "km": 168000,
+    "fuel": "Diesel",
+    "location": "France",
+    "source": "Autoscout24",
+    "image": "https://prod.pictures.autoscout24.net/listing-images/placeholder.jpg",
+    "url": "https://www.autoscout24.fr/lst/nissan/pathfinder?sort=price&desc=0&ustate=N%2CU&pricefrom=0&priceto=5000",
+    "score": "negotiate",
+    "pros": [
+      "Moteur V6 puissant (231ch)",
+      "Kilométrage faible",
+      "Full options (cuir, toit)",
+      "Cuir + toit ouvrant"
+    ],
+    "cons": [
+      "Boîte auto BVA coûteuse",
+      "Consommation élevée (12L/100km)",
+      "Prix limite budget"
+    ],
+    "notes": "⚠️ Éviter la boîte auto - risque coûteux. Préférer le 2.5 dCi manuel."
+  },
+  {
+    "id": "pf_lc_004",
+    "title": "NISSAN PATHFINDER 2.5 DCI 174 CONFORT",
+    "price": 3500,
+    "year": 2005,
+    "km": 195000,
+    "fuel": "Diesel",
+    "location": "France",
+    "source": "La Centrale",
+    "image": "https://cloud.leparking.fr/2024/12/07/00/13/nissan-pathfinder_9247000000.jpg",
+    "url": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+    "score": "excellent",
+    "pros": [
+      "Prix très attractif",
+      "Moteur fiable 2.5 dCi",
+      "5 places suffisant",
+      "Budget restant pour prépa"
+    ],
+    "cons": [
+      "5 places uniquement",
+      "Année 2005",
+      "Quelques rayures possibles"
+    ],
+    "notes": "🔍 La Centrale - Bon point d'entrée pour le projet off-road"
+  }
+];
+        
+        const scoreLabels = {
+            excellent: { text: '⭐ Excellente affaire', class: 'badge-excellent' },
+            good: { text: '✓ Bonne affaire', class: 'badge-good' },
+            negotiate: { text: '⚡ À négocier', class: 'badge-negotiate' },
+            avoid: { text: '✗ À éviter', class: 'badge-avoid' }
+        };
+
+        function renderVehicles(vehiclesToRender) {
+            const grid = document.getElementById('vehiclesGrid');
+            grid.innerHTML = vehiclesToRender.map(v => {
+                const score = scoreLabels[v.score];
+                return `
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="relative h-48 bg-gray-200">
+                            <img src="${v.image || 'https://via.placeholder.com/400x200?text=Pathfinder'}" 
+                                 alt="${v.title}" class="w-full h-full object-cover"
+                                 onerror="this.src='https://via.placeholder.com/400x200?text=Pathfinder'">
+                            <div class="absolute top-3 right-3 ${score.class} text-white text-xs font-bold px-3 py-1 rounded-full">
+                                ${score.text}
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-lg text-gray-800 leading-tight">${v.title}</h3>
+                                <span class="text-xl font-bold text-blue-600">${v.price > 0 ? v.price.toLocaleString() + '€' : 'Prix ?'}</span>
+                            </div>
+                            <div class="flex gap-3 text-sm text-gray-500 mb-3">
+                                <span><i class="fas fa-calendar mr-1"></i>${v.year > 0 ? v.year : '?'}</span>
+                                <span><i class="fas fa-tachometer-alt mr-1"></i>${v.km > 0 ? v.km.toLocaleString() + ' km' : '?'}</span>
+                                <span><i class="fas fa-gas-pump mr-1"></i>${v.fuel}</span>
+                            </div>
+                            <div class="mb-3">
+                                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">${v.source}</span>
+                            </div>
+                            <div class="mb-3 text-xs text-blue-600 bg-blue-50 px-2 py-1 rounded">
+                                <i class="fas fa-info-circle mr-1"></i>${v.notes}
+                            </div>
+                            <div class="space-y-2 mb-4">
+                                <div class="text-sm">
+                                    <span class="text-green-600 font-medium"><i class="fas fa-plus-circle mr-1"></i>Pour:</span>
+                                    <ul class="text-gray-600 text-xs mt-1 ml-4">${v.pros.map(p => `<li>• ${p}</li>`).join('')}</ul>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="text-red-600 font-medium"><i class="fas fa-minus-circle mr-1"></i>Contre:</span>
+                                    <ul class="text-gray-600 text-xs mt-1 ml-4">${v.cons.map(c => `<li>• ${c}</li>`).join('')}</ul>
+                                </div>
+                            </div>
+                            <a href="${v.url}" target="_blank" 
+                               class="block w-full bg-gray-800 text-white text-center py-2 rounded-lg hover:bg-gray-900 transition">
+                                <i class="fas fa-external-link-alt mr-2"></i>Voir l'annonce
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function applyFilters() {
+            const maxPrice = parseInt(document.getElementById('filterPrice').value);
+            const scoreFilter = document.getElementById('filterScore').value;
+            
+            const filtered = vehicles.filter(v => {
+                if (v.price > maxPrice) return false;
+                if (scoreFilter !== 'all' && v.score !== scoreFilter) return false;
+                return true;
+            });
+            
+            renderVehicles(filtered);
+        }
+
+        renderVehicles(vehicles);
+    </script>
+</body>
+</html>

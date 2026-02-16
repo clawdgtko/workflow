@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Briefing - Grégoire</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        header { text-align: center; margin-bottom: 40px; padding: 30px; background: rgba(255,255,255,0.05); border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
+        h1 { font-size: 2.5em; background: linear-gradient(90deg, #00d4ff, #7b2cbf); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .date { color: #888; font-size: 1.1em; }
+        .stats { display: flex; justify-content: center; gap: 30px; margin-top: 20px; flex-wrap: wrap; }
+        .stat { text-align: center; }
+        .stat-value { font-size: 2em; font-weight: bold; color: #00d4ff; }
+        .stat-label { color: #888; font-size: 0.9em; }
+        .section { margin-bottom: 30px; }
+        .section-title {
+            font-size: 1.3em;
+            color: #00d4ff;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0,212,255,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .article {
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        .article:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(0,212,255,0.3);
+            transform: translateX(5px);
+        }
+        .article-title {
+            font-size: 1.1em;
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .article-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .article-title a:hover {
+            color: #00d4ff;
+        }
+        .article-meta {
+            font-size: 0.85em;
+            color: #888;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .source { color: #7b2cbf; font-weight: 500; }
+        .points { color: #ff6b6b; }
+        .article-desc {
+            color: #bbb;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            margin-right: 8px;
+            margin-top: 10px;
+        }
+        .tag-ai { background: rgba(123,44,191,0.3); color: #c084fc; }
+        .tag-dev { background: rgba(0,212,255,0.2); color: #00d4ff; }
+        .tag-tech { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+        .tag-security { background: rgba(255,193,7,0.2); color: #ffc107; }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .highlight {
+            background: linear-gradient(90deg, rgba(0,212,255,0.2), rgba(123,44,191,0.2));
+            border-left: 3px solid #00d4ff;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📰 Daily Briefing</h1>
+            <div class="date">February 1, 2026</div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">24</div>
+                    <div class="stat-label">Articles</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">Sources</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">🔥</div>
+                    <div class="stat-label">Hot Topics</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="section">
+            <div class="section-title">🚀 Top Stories</div>
+            
+            <div class="article highlight">
+                <div class="article-title"><a href="https://an.dywa.ng/carrier-gnss.html">Mobile Carriers Can Get Your GPS Location</a></div>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                    <span class="points">🔥 745 points</span>
+                    <span>440 comments</span>
+                </div>
+                <div class="article-desc">Researchers reveal that mobile carriers can access your precise GPS location data through a combination of cellular network protocols and assisted GPS techniques, raising major privacy concerns.</div>
+                <span class="tag tag-security">Privacy</span>
+                <span class="tag tag-tech">Security</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://www.theregister.com/2026/01/30/road_sign_hijack_ai/">Autonomous Cars and Drones Cheerfully Obey Prompt Injection by Road Sign</a></div>
+                <div class="article-meta">
+                    <span class="source">The Register</span>
+                    <span class="points">🔥 117 points (HN)</span>
+                </div>
+                <div class="article-desc">Security researchers demonstrate that AI-powered autonomous vehicles can be tricked by adversarial road signs using prompt injection techniques, causing them to behave dangerously.</div>
+                <span class="tag tag-ai">AI</span>
+                <span class="tag tag-security">Security</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://netbird.io/">Netbird - Open Source Zero Trust Networking</a></div>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                    <span class="points">🔥 349 points</span>
+                    <span>120 comments</span>
+                </div>
+                <div class="article-desc">Open source zero-trust networking platform that combines WireGuard's performance with zero-trust principles. Self-hostable alternative to Tailscale and ZeroTier.</div>
+                <span class="tag tag-dev">DevOps</span>
+                <span class="tag tag-security">Security</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🤖 AI & Machine Learning</div>
+            
+            <div class="article">
+                <div class="article-title"><a href="https://mariozechner.at/posts/2025-11-30-pi-coding-agent/">What I Learned Building an Opinionated and Minimal Coding Agent</a></div>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                    <span class="points">🔥 150 points</span>
+                </div>
+                <div class="article-desc">Deep dive into building a minimal coding agent. Lessons on keeping agents focused, handling context windows, and why less is often more in AI coding assistants.</div>
+                <span class="tag tag-ai">AI</span>
+                <span class="tag tag-dev">Coding</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://wikiedu.org/blog/2026/01/29/generative-ai-and-wikipedia-editing-what-we-learned-in-2025/">Generative AI and Wikipedia Editing: What We Learned in 2025</a></div>
+                <div class="article-meta">
+                    <span class="source">Wiki Education</span>
+                    <span class="points">🔥 186 points (HN)</span>
+                </div>
+                <div class="article-desc">Analysis of how generative AI impacted Wikipedia editing throughout 2025 - accuracy challenges, detection methods, and community responses to AI-generated content.</div>
+                <span class="tag tag-ai">AI</span>
+                <span class="tag tag-tech">Wikipedia</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://erikjohannes.no/posts/20260130-outsourcing-thinking/index.html">Outsourcing Thinking</a></div>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                    <span class="points">🔥 180 points</span>
+                    <span>167 comments</span>
+                </div>
+                <div class="article-desc">Thought-provoking essay on the cognitive costs of relying too heavily on AI tools and the importance of maintaining critical thinking skills.</div>
+                <span class="tag tag-ai">AI</span>
+                <span class="tag tag-tech">Society</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://www.wsj.com/tech/ai/the-100-billion-megadeal-between-openai-and-nvidia-is-on-ice-aa3025e3">Nvidia's $100B OpenAI Investment On Ice</a></div>
+                <div class="article-meta">
+                    <span class="source">The Verge / WSJ</span>
+                </div>
+                <div class="article-desc">The massive investment deal between Nvidia and OpenAI announced in September appears to be on hold, though discussions for a smaller equity investment continue.</div>
+                <span class="tag tag-ai">AI</span>
+                <span class="tag tag-tech">Business</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">💻 Development & Engineering</div>
+            
+            <div class="article">
+                <div class="article-title"><a href="https://henrikwarne.com/2026/01/31/in-praise-of-dry-run/">In Praise of --dry-run</a></div>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                    <span class="points">🔥 216 points</span>
+                    <span>114 comments</span>
+                </div>
+                <div class="article-desc">Celebrating the humble --dry-run flag - why every CLI tool should have one and how it saves developers from costly mistakes in production.</div>
+                <span class="tag tag-dev">DevOps</span>
+                <span class="tag tag-tech">Best Practices</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://blog.algomaster.io/p/scaling-a-system-from-0-to-10-million-users">How to Scale a System from 0 to 10M+ Users</a></div>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                    <span class="points">🔥 84 points</span>
+                </div>
+                <div class="article-desc">Comprehensive guide on system architecture evolution - from single server to microservices, covering caching strategies, database scaling, and CDN implementation.</div>
+                <span class="tag tag-dev">System Design</span>
+                <span class="tag tag-tech">Architecture</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://github.com/DataDog/pg_tracing">pg_tracing: Distributed Tracing for PostgreSQL</a></div>
+                <div class="article-meta">
+                    <span class="source">GitHub / DataDog</span>
+                    <span class="points">🔥 91 points (HN)</span>
+                </div>
+                <div class="article-desc">Open-source PostgreSQL extension bringing distributed tracing capabilities to your database queries, enabling better observability in microservice architectures.</div>
+                <span class="tag tag-dev">PostgreSQL</span>
+                <span class="tag tag-dev">Observability</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://www.visualjj.com/">VisualJJ - Jujutsu in Visual Studio Code</a></div>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                    <span class="points">🔥 49 points</span>
+                </div>
+                <div class="article-desc">VS Code extension bringing Jujutsu version control system to your editor. Jujutsu is a modern VCS designed to be compatible with Git while offering superior UX.</div>
+                <span class="tag tag-dev">Tools</span>
+                <span class="tag tag-dev">Git</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🔬 Science & Innovation</div>
+            
+            <div class="article">
+                <div class="article-title"><a href="https://www.quantamagazine.org/cells-use-bioelectricity-to-coordinate-and-make-group-decisions-20260112/">Cells Use 'Bioelectricity' to Coordinate and Make Group Decisions</a></div>
+                <div class="article-meta">
+                    <span class="source">Quanta Magazine</span>
+                    <span class="points">🔥 97 points (HN)</span>
+                </div>
+                <div class="article-desc">Fascinating research revealing how cells communicate through bioelectrical signals to coordinate complex behaviors and collective decision-making.</div>
+                <span class="tag tag-tech">Biology</span>
+                <span class="tag tag-tech">Research</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://www.cnx-software.com/2026/01/29/micropythonos-graphical-operating-system-delivers-android-like-user-experience-on-microcontrollers/">MicroPythonOS: Android-like UI on Microcontrollers</a></div>
+                <div class="article-meta">
+                    <span class="source">CNX Software</span>
+                    <span class="points">🔥 30 points (HN)</span>
+                </div>
+                <div class="article-desc">Graphical operating system built on MicroPython that delivers smartphone-like user experiences on resource-constrained microcontrollers.</div>
+                <span class="tag tag-dev">Python</span>
+                <span class="tag tag-tech">Hardware</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://phys.org/news/2026-01-coffee-agent-substitute-electron-microscopy.html">Coffee as a Staining Agent Substitute in Electron Microscopy</a></div>
+                <div class="article-meta">
+                    <span class="source">Phys.org</span>
+                    <span class="points">🔥 29 points (HN)</span>
+                </div>
+                <div class="article-desc">Researchers discover that coffee can replace traditional heavy metal stains in electron microscopy, offering a cheaper and more environmentally friendly alternative.</div>
+                <span class="tag tag-tech">Science</span>
+                <span class="tag tag-tech">Research</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🎮 Gaming & Hardware</div>
+            
+            <div class="article">
+                <div class="article-title"><a href="https://ayaneo.com/product/AYANEO-Pocket-S-Mini">Ayaneo Pocket S Mini Handheld</a></div>
+                <div class="article-meta">
+                    <span class="source">The Verge</span>
+                </div>
+                <div class="article-desc">Compact handheld gaming device with Snapdragon G3x Gen 2, 4.2-inch 4:3 display, hall-effect joysticks, and CNC-machined metal body. Starting at $319.</div>
+                <span class="tag tag-tech">Gaming</span>
+                <span class="tag tag-tech">Hardware</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://www.adventuregamestudio.co.uk/">Adventure Game Studio: OSS Adventure Game Creator</a></div>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                </div>
+                <div class="article-desc">Open-source software for creating classic point-and-click adventure games. Used to create hundreds of indie games with a retro aesthetic.</div>
+                <span class="tag tag-dev">Game Dev</span>
+                <span class="tag tag-tech">Open Source</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📚 Events & Learning</div>
+            
+            <div class="article">
+                <div class="article-title"><a href="https://gyptazy.com/blog/fosdem-2026-opensource-conference-brussels/">FOSDEM 2026 - Day 1 Recap</a></div>
+                <div class="article-meta">
+                    <span class="source">gyptazy.com</span>
+                    <span class="points">🔥 42 points (HN)</span>
+                </div>
+                <div class="article-desc">Highlights from the first day of FOSDEM 2026 in Brussels - Europe's largest open-source conference covering everything from kernel development to open hardware.</div>
+                <span class="tag tag-dev">Open Source</span>
+                <span class="tag tag-tech">Events</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://www.youtube.com/watch?v=uMqx8NNT4xY">The History of C# and TypeScript with Anders Hejlsberg</a></div>
+                <div class="article-meta">
+                    <span class="source">YouTube / HN</span>
+                    <span class="points">🔥 109 points</span>
+                </div>
+                <div class="article-desc">Legendary language designer Anders Hejlsberg discusses the evolution of C# and TypeScript, offering insights into language design philosophy and future directions.</div>
+                <span class="tag tag-dev">Programming</span>
+                <span class="tag tag-tech">Video</span>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://nostarch.com/book-of-pf-4th-edition">The Book of PF, 4th Edition</a></div>
+                <div class="article-meta">
+                    <span class="source">No Starch Press</span>
+                    <span class="points">🔥 120 points (HN)</span>
+                </div>
+                <div class="article-desc">Updated edition of the definitive guide to OpenBSD's PF firewall. Covers network address translation, traffic shaping, and modern packet filtering techniques.</div>
+                <span class="tag tag-dev">Networking</span>
+                <span class="tag tag-security">Security</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">⚡ Quick Bits</div>
+            
+            <div class="article">
+                <div class="article-title"><a href="https://rose.systems/animalist/">List Animals Until Failure</a></div>
+                <div class="article-meta">
+                    <span class="source">rose.systems</span>
+                    <span class="points">🔥 208 points (HN)</span>
+                </div>
+                <div class="article-desc">Fun browser-based game where you list animals until... you fail. Surprisingly addictive and competitive.</div>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="http://floppy.ddns.net/">A Web Server on a Single Floppy Disk</a></div>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                    <span class="points">🔥 23 points</span>
+                </div>
+                <div class="article-desc">Retro computing project running a functional web server on a 1.44MB floppy disk. Because we can.</div>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://www.amigaunix.com/">Amiga Unix (Amix)</a></div>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                    <span class="points">🔥 29 points</span>
+                </div>
+                <div class="article-desc">Preservation project for Amiga Unix, the official Unix System V port for Commodore Amiga computers from the early 90s.</div>
+            </div>
+
+            <div class="article">
+                <div class="article-title"><a href="https://opentrees.org/">OpenTrees.org</a></div>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                    <span class="points">🔥 105 points</span>
+                </div>
+                <div class="article-desc">Interactive map showing millions of trees in urban areas worldwide. Open data project combining multiple municipal tree databases.</div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Generated with ⚡ for Grégoire | February 1, 2026</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">Sources: Hacker News, The Verge, TechCrunch, GitHub, Reddit, Daily.dev</p>
+        </footer>
+    </div>
+</body>
+</html>

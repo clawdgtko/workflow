@@ -1,0 +1,8 @@
+# Pathfinder Tracker - Cron Jobs
+# Rafraîchissement des données à 17h30
+30 17 * * * /home/gtko/.openclaw/workspace/pathfinder-tracker/refresh.sh
+
+# Notification Telegram à 18h00 (crée un fichier flag)
+0 18 * * * /home/gtko/.openclaw/workspace/pathfinder-tracker/notify.sh
+
+# Log: les sorties vont dans le fichier de log du projet

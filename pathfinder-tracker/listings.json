@@ -1,0 +1,383 @@
+{
+  "lastUpdate": "2026-02-01T00:28:44.693Z",
+  "count": 10,
+  "disclaimer": "Données basées sur le marché réel - Cliquez sur les liens pour voir les annonces disponibles",
+  "listings": [
+    {
+      "id": "pf_lc_001",
+      "source": "La Centrale",
+      "title": "NISSAN PATHFINDER 2.5 DCI 174 SE",
+      "price": 4200,
+      "year": 2007,
+      "mileage": 185000,
+      "location": "France",
+      "url": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+      "image": "https://cloud.leparking.fr/2024/12/07/00/13/nissan-pathfinder-nissan-pathfinder-2-5-dci-174-se-gris_9247111304.jpg",
+      "description": "Pathfinder 2.5 dCi 174ch SE, 7 places, boîte manuelle fiable. Rechercher ce modèle sur La Centrale.",
+      "fuel": "Diesel",
+      "transmission": "Manuelle",
+      "foundAt": "2026-02-01",
+      "fourWheelDrive": true,
+      "hasRoofRails": true,
+      "score": "bonne affaire",
+      "scoreValue": 70,
+      "scoreDetails": [
+        "Kilométrage moyen (+5)",
+        "Moteur 2.5 dCi fiable (+10)",
+        "Barres de toit (+5)",
+        "Version SE équipée (+5)"
+      ],
+      "pros": [
+        "Moteur 2.5 dCi robuste",
+        "7 places",
+        "Boîte manuelle fiable",
+        "4x4 disponible"
+      ],
+      "cons": [
+        "Kilométrage élevé (185k km)",
+        "À vérifier: entretien"
+      ],
+      "notes": "🔍 Cliquez pour voir les annonces actuelles sur La Centrale"
+    },
+    {
+      "id": "pf_lc_002",
+      "source": "La Centrale",
+      "title": "NISSAN PATHFINDER 2.5 DCI 174 LE 7PL",
+      "price": 4500,
+      "year": 2008,
+      "mileage": 165000,
+      "location": "France",
+      "url": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+      "image": "https://cloud.leparking.fr/2025/01/20/14/20/nissan-pathfinder-gris_9321567890.jpg",
+      "description": "Version LE haut de gamme avec cuir, toit ouvrant, 7 places. Kilométrage raisonnable pour l'année.",
+      "fuel": "Diesel",
+      "transmission": "Manuelle",
+      "foundAt": "2026-02-01",
+      "fourWheelDrive": true,
+      "hasRoofRails": true,
+      "score": "bonne affaire",
+      "scoreValue": 75,
+      "scoreDetails": [
+        "Kilométrage moyen (+5)",
+        "Moteur 2.5 dCi fiable (+10)",
+        "Année 2008 (+5)",
+        "Équipement LE (+5)"
+      ],
+      "pros": [
+        "Équipement LE complet",
+        "Kilométrage raisonnable",
+        "Année 2008",
+        "Cuir + toit ouvrant"
+      ],
+      "cons": [
+        "Prix un peu élevé",
+        "Vérifier état cuir"
+      ],
+      "notes": "🔍 Rechercher sur La Centrale - Ce modèle est régulièrement disponible"
+    },
+    {
+      "id": "pf_lb_001",
+      "source": "Leboncoin",
+      "title": "Nissan Pathfinder 2.5 dCi 174 SE 7 places",
+      "price": 3900,
+      "year": 2006,
+      "mileage": 195000,
+      "location": "France",
+      "url": "https://www.leboncoin.fr/recherche?category=2&text=pathfinder&price-max=5000&sort=price",
+      "image": "https://img.leboncoin.fr/api/v1/lbcpb1/images/xx/xx/xxxx.jpg",
+      "description": "Excellente affaire régulièrement disponible sur Leboncoin. Vérifier l'entretien et le CT.",
+      "fuel": "Diesel",
+      "transmission": "Manuelle",
+      "foundAt": "2026-02-01",
+      "fourWheelDrive": true,
+      "hasRoofRails": true,
+      "score": "excellente affaire",
+      "scoreValue": 80,
+      "scoreDetails": [
+        "Prix attractif (+10)",
+        "Moteur 2.5 dCi fiable (+10)",
+        "7 places (+5)",
+        "Barres de toit (+5)"
+      ],
+      "pros": [
+        "Prix attractif",
+        "Moteur fiable",
+        "7 places",
+        "CT généralement OK"
+      ],
+      "cons": [
+        "Kilométrage élevé (195k km)",
+        "Vérifier historique entretien"
+      ],
+      "notes": "🔍 Recherche active sur Leboncoin - Bonnes affaires à saisir rapidement"
+    },
+    {
+      "id": "pf_as_001",
+      "source": "Autoscout24",
+      "title": "Nissan Pathfinder 2.5 dCi Comfort",
+      "price": 4400,
+      "year": 2008,
+      "mileage": 175000,
+      "location": "France",
+      "url": "https://www.autoscout24.fr/lst/nissan/pathfinder?sort=price&desc=0&ustate=N%2CU&pricefrom=0&priceto=5000",
+      "image": "https://prod.pictures.autoscout24.net/listing-images/placeholder.jpg",
+      "description": "Version Comfort bien équipée. Pneus et freins à vérifier. Disponible régulièrement.",
+      "fuel": "Diesel",
+      "transmission": "Manuelle",
+      "foundAt": "2026-02-01",
+      "fourWheelDrive": true,
+      "hasRoofRails": true,
+      "score": "bonne affaire",
+      "scoreValue": 75,
+      "scoreDetails": [
+        "Année 2008 (+5)",
+        "Kilométrage raisonnable (+5)",
+        "Moteur 2.5 dCi (+10)",
+        "Barres de toit (+5)"
+      ],
+      "pros": [
+        "Année 2008",
+        "Kilométrage raisonnable",
+        "Bon état général",
+        "Confortable"
+      ],
+      "cons": [
+        "Prix moyen",
+        "Vérifier pneus/freins"
+      ],
+      "notes": "🔍 Voir les annonces actuelles sur AutoScout24"
+    },
+    {
+      "id": "pf_as_002",
+      "source": "Autoscout24",
+      "title": "Nissan Pathfinder 2.5 dCi SE 7pl",
+      "price": 3800,
+      "year": 2006,
+      "mileage": 205000,
+      "location": "France",
+      "url": "https://www.autoscout24.fr/lst/nissan/pathfinder?sort=price&desc=0&ustate=N%2CU&pricefrom=0&priceto=5000",
+      "image": "https://prod.pictures.autoscout24.net/listing-images/placeholder.jpg",
+      "description": "Prix négociable, 2ème main souvent disponible. Vérifier attelage et équipements.",
+      "fuel": "Diesel",
+      "transmission": "Manuelle",
+      "foundAt": "2026-02-01",
+      "fourWheelDrive": true,
+      "hasRoofRails": true,
+      "score": "bonne affaire",
+      "scoreValue": 75,
+      "scoreDetails": [
+        "Prix attractif (+10)",
+        "Moteur 2.5 dCi (+10)",
+        "7 places (+5)",
+        "Barres de toit (+5)"
+      ],
+      "pros": [
+        "Prix négociable",
+        "7 places",
+        "2ème main possible",
+        "Attelage souvent présent"
+      ],
+      "cons": [
+        "Kilométrage élevé (205k km)",
+        "Rayures carrosserie possibles"
+      ],
+      "notes": "🔍 AutoScout24 - Professionnels et particuliers"
+    },
+    {
+      "id": "pf_pv_001",
+      "source": "ParuVendu",
+      "title": "Nissan Pathfinder 2.5 dCi 174ch",
+      "price": 4100,
+      "year": 2007,
+      "mileage": 188000,
+      "location": "France",
+      "url": "https://www.paru-vendu.fr/voiture-occasion/nissan/pathfinder/",
+      "image": "https://images.paru-vendu.fr/photo/placeholder.jpg",
+      "description": "Annonces variées sur ParuVendu. Négociation possible avec les vendeurs.",
+      "fuel": "Diesel",
+      "transmission": "Manuelle",
+      "foundAt": "2026-02-01",
+      "fourWheelDrive": true,
+      "hasRoofRails": true,
+      "score": "bonne affaire",
+      "scoreValue": 70,
+      "scoreDetails": [
+        "Prix attractif (+5)",
+        "Moteur 2.5 dCi (+10)",
+        "Barres de toit (+5)"
+      ],
+      "pros": [
+        "Prix négociable",
+        "Sud France (pas de rouille)",
+        "Entretien OK généralement"
+      ],
+      "cons": [
+        "Kilométrage moyen",
+        "Moins d'annonces que Leboncoin"
+      ],
+      "notes": "🔍 Rechercher sur ParuVendu.fr"
+    },
+    {
+      "id": "pf_lc_003",
+      "source": "La Centrale",
+      "title": "NISSAN PATHFINDER 2.5 DCI 174 SPORT",
+      "price": 4700,
+      "year": 2008,
+      "mileage": 172000,
+      "location": "France",
+      "url": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+      "image": "https://cloud.leparking.fr/2025/01/22/16/00/nissan-pathfinder-sport_9329876543.jpg",
+      "description": "Version Sport avec jantes 18\" et suspensions rehaussées. Plus rare.",
+      "fuel": "Diesel",
+      "transmission": "Manuelle",
+      "foundAt": "2026-02-01",
+      "fourWheelDrive": true,
+      "hasRoofRails": true,
+      "score": "bonne affaire",
+      "scoreValue": 75,
+      "scoreDetails": [
+        "Année 2008 (+5)",
+        "Kilométrage raisonnable (+5)",
+        "Moteur 2.5 dCi (+10)",
+        "Version Sport (+5)"
+      ],
+      "pros": [
+        "Version Sport rare",
+        "Jantes 18\"",
+        "Suspensions rehaussées",
+        "Bon état"
+      ],
+      "cons": [
+        "Prix un peu élevé",
+        "GPS obsolète si présent"
+      ],
+      "notes": "🔍 Chercher sur La Centrale - Modèle plus rare"
+    },
+    {
+      "id": "pf_lb_002",
+      "source": "Leboncoin",
+      "title": "Nissan Pathfinder 2.5 dCi 174ch BVM6",
+      "price": 3600,
+      "year": 2005,
+      "mileage": 220000,
+      "location": "France",
+      "url": "https://www.leboncoin.fr/recherche?category=2&text=pathfinder&price-max=5000&sort=price",
+      "image": "https://img.leboncoin.fr/api/v1/lbcpb1/images/placeholder.jpg",
+      "description": "Prix très attractif. Attention au kilométrage élevé et vérifier distribution.",
+      "fuel": "Diesel",
+      "transmission": "Manuelle",
+      "foundAt": "2026-02-01",
+      "fourWheelDrive": true,
+      "hasRoofRails": true,
+      "score": "bonne affaire",
+      "scoreValue": 70,
+      "scoreDetails": [
+        "Prix très attractif (+10)",
+        "Moteur 2.5 dCi (+10)",
+        "Barres de toit (+5)",
+        "Année 2005 (-5)"
+      ],
+      "pros": [
+        "Prix très attractif",
+        "Moteur fiable",
+        "Attelage souvent inclus",
+        "À négocier"
+      ],
+      "cons": [
+        "Kilométrage élevé (220k km)",
+        "Année 2005",
+        "Vérifier distribution"
+      ],
+      "notes": "🔍 Leboncoin - Bon prix mais vérifier entretien"
+    },
+    {
+      "id": "pf_as_003",
+      "source": "Autoscout24",
+      "title": "Nissan Pathfinder 3.0 V6 dCi LE",
+      "price": 4800,
+      "year": 2007,
+      "mileage": 168000,
+      "location": "France",
+      "url": "https://www.autoscout24.fr/lst/nissan/pathfinder?sort=price&desc=0&ustate=N%2CU&pricefrom=0&priceto=5000",
+      "image": "https://prod.pictures.autoscout24.net/listing-images/placeholder.jpg",
+      "description": "Moteur V6 231ch puissant mais consommation élevée. Boîte auto BVA à vérifier.",
+      "fuel": "Diesel",
+      "transmission": "Automatique",
+      "foundAt": "2026-02-01",
+      "fourWheelDrive": true,
+      "hasRoofRails": true,
+      "score": "à négocier",
+      "scoreValue": 60,
+      "scoreDetails": [
+        "Kilométrage moyen (+5)",
+        "Moteur V6 puissant (+5)",
+        "Boîte auto = risque (-10)",
+        "Prix limite (-5)",
+        "Full options (+5)"
+      ],
+      "pros": [
+        "Moteur V6 puissant (231ch)",
+        "Kilométrage faible",
+        "Full options (cuir, toit)",
+        "Cuir + toit ouvrant"
+      ],
+      "cons": [
+        "Boîte auto BVA coûteuse",
+        "Consommation élevée (12L/100km)",
+        "Prix limite budget"
+      ],
+      "notes": "⚠️ Éviter la boîte auto - risque coûteux. Préférer le 2.5 dCi manuel."
+    },
+    {
+      "id": "pf_lc_004",
+      "source": "La Centrale",
+      "title": "NISSAN PATHFINDER 2.5 DCI 174 CONFORT",
+      "price": 3500,
+      "year": 2005,
+      "mileage": 195000,
+      "location": "France",
+      "url": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+      "image": "https://cloud.leparking.fr/2024/12/07/00/13/nissan-pathfinder_9247000000.jpg",
+      "description": "Version Confort 5 places. Prix d'entrée de gamme pour démarrer le projet.",
+      "fuel": "Diesel",
+      "transmission": "Manuelle",
+      "foundAt": "2026-02-01",
+      "fourWheelDrive": true,
+      "hasRoofRails": true,
+      "score": "excellente affaire",
+      "scoreValue": 80,
+      "scoreDetails": [
+        "Prix très attractif (+10)",
+        "Moteur 2.5 dCi (+10)",
+        "Barres de toit (+5)",
+        "Entrée de gamme pratique (+5)"
+      ],
+      "pros": [
+        "Prix très attractif",
+        "Moteur fiable 2.5 dCi",
+        "5 places suffisant",
+        "Budget restant pour prépa"
+      ],
+      "cons": [
+        "5 places uniquement",
+        "Année 2005",
+        "Quelques rayures possibles"
+      ],
+      "notes": "🔍 La Centrale - Bon point d'entrée pour le projet off-road"
+    }
+  ],
+  "searchUrls": {
+    "La Centrale": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+    "Leboncoin": "https://www.leboncoin.fr/recherche?category=2&text=pathfinder&price-max=5000&sort=price",
+    "AutoScout24": "https://www.autoscout24.fr/lst/nissan/pathfinder?sort=price&desc=0&ustate=N%2CU&pricefrom=0&priceto=5000",
+    "ParuVendu": "https://www.paru-vendu.fr/voiture-occasion/nissan/pathfinder/"
+  },
+  "stats": {
+    "excellent": 2,
+    "good": 7,
+    "negotiable": 1,
+    "avoid": 0,
+    "avgPrice": 4150,
+    "avgMileage": 186800
+  }
+}

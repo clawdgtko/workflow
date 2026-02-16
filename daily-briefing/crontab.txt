@@ -1,0 +1,9 @@
+# Daily Briefing Cron Job
+# Exécuté tous les jours à 9h00
+
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+HOME=/home/gtko
+
+# Daily Briefing pour Grégoire - 9h du matin
+0 9 * * * cd /home/gtko/.openclaw/workspace/daily-briefing && /usr/bin/node cron.js >> /home/gtko/.openclaw/workspace/daily-briefing/output/cron.log 2>&1

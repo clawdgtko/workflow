@@ -87,3 +87,28 @@ Site de guides d'épisodes pour séries TV et anime. Permet de savoir quels épi
 ### Clés API (Cloudflare Secrets)
 - TMDB_API_KEY: 942344805f0f477ddeb1e186bddfe435
 - TVDB_API_KEY: db1bd8ce-aab6-4602-a6e5-cb25f79b7498
+
+---
+
+## 🚀 Apps Portal (Portail)
+
+**URL**: https://apps-gtworkspace.clawdgtko-2a7.workers.dev
+**Local**: `/home/gtko/.openclaw/workspace/apps-worker/`
+**Stack**: Cloudflare Workers
+
+### Description
+Portail personnel regroupant toutes les apps et outils déployés.
+
+### Apps listées
+- **Filler Tracker** - Guide d'épisodes TV/anime
+- *(à compléter avec d'autres apps)*
+
+### Déploiement
+```bash
+cd /home/gtko/.openclaw/workspace/apps-worker
+wrangler deploy
+```
+
+### Config
+- Token Cloudflare dans `.env` local
+- Compte: gtome (Cloudflare dashboard)

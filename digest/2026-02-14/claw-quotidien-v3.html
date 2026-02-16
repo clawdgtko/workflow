@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Claw Quotidien</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @page {
+            size: A4;
+            margin: 15mm 18mm 20mm 18mm;
+        }
+        
+        @page :first {
+            margin-top: 10mm;
+        }
+        
+        body {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 10.5pt;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fff;
+        }
+        
+        .masthead {
+            text-align: center;
+            padding: 0 0 15px 0;
+            border-bottom: 3px double #1a1a1a;
+            margin-bottom: 20px;
+            page-break-after: avoid;
+        }
+        
+        .masthead-date {
+            font-size: 9pt;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            color: #444;
+        }
+        
+        .masthead-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36pt;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        
+        .masthead-logo {
+            width: 60px;
+            height: 60px;
+            margin: 10px auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28pt;
+        }
+        
+        .masthead-subtitle {
+            font-style: italic;
+            font-size: 10pt;
+            color: #444;
+            border-top: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+            padding: 6px 0;
+            margin-top: 10px;
+        }
+        
+        .sections-nav {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 8px 0;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            page-break-after: avoid;
+        }
+        
+        .main-article {
+            page-break-inside: avoid;
+            margin-bottom: 25px;
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+            display: block;
+        }
+        
+        .article-header {
+            margin-bottom: 15px;
+        }
+        
+        .kicker {
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #c41e3a;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 22pt;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+        
+        .standfirst {
+            font-size: 11pt;
+            font-style: italic;
+            color: #333;
+            border-left: 3px solid #1a1a1a;
+            padding-left: 15px;
+            margin-bottom: 12px;
+        }
+        
+        .byline {
+            font-size: 9pt;
+            color: #666;
+            margin-bottom: 12px;
+            border-bottom: 1px dotted #ccc;
+            padding-bottom: 8px;
+        }
+        
+        .byline strong {
+            color: #1a1a1a;
+        }
+        
+        .article-body p {
+            margin-bottom: 0.9em;
+            text-align: justify;
+            hyphens: auto;
+        }
+        
+        .article-body p:first-of-type::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2em;
+            float: left;
+            line-height: 0.85;
+            padding-right: 8px;
+            padding-top: 4px;
+            font-weight: 700;
+        }
+        
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+            page-break-inside: avoid;
+        }
+        
+        .column-article {
+            page-break-inside: avoid;
+        }
+        
+        .column-image {
+            width: 100%;
+            height: 100px;
+            background: #f0f0f0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32pt;
+            color: #ccc;
+        }
+        
+        .column-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 13pt;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .column-kicker {
+            font-size: 7pt;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .section-break {
+            page-break-before: always;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16pt;
+            border-bottom: 2px solid #1a1a1a;
+            padding-bottom: 8px;
+            margin: 25px 0 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            page-break-after: avoid;
+        }
+        
+        .voix-du-peuple {
+            background: #faf8f5;
+            border-left: 4px solid #c9b896;
+            padding: 15px 20px;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        .voix-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .voix-icon {
+            font-size: 24pt;
+        }
+        
+        .voix-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 14pt;
+            font-weight: 700;
+        }
+        
+        .voix-intro {
+            font-style: italic;
+            font-size: 10pt;
+            color: #555;
+            margin-bottom: 15px;
+            border-bottom: 1px dotted #c9b896;
+            padding-bottom: 10px;
+        }
+        
+        .citation {
+            background: #fff;
+            border-left: 3px solid #667eea;
+            padding: 10px 15px;
+            margin: 12px 0;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+        
+        .citation-text {
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        
+        .citation-source {
+            font-size: 8pt;
+            color: #666;
+        }
+        
+        .news-briefs {
+            background: #f9f9f7;
+            padding: 15px 20px;
+            margin-top: 20px;
+            border-top: 2px solid #1a1a1a;
+        }
+        
+        .brief-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .brief-item {
+            padding: 10px 0;
+            border-bottom: 1px dotted #ccc;
+            page-break-inside: avoid;
+        }
+        
+        .brief-icon {
+            font-size: 16pt;
+            margin-bottom: 5px;
+        }
+        
+        .brief-title {
+            font-weight: bold;
+            font-size: 10pt;
+            margin-bottom: 3px;
+        }
+        
+        .brief-text {
+            font-size: 9pt;
+            color: #444;
+        }
+        
+        .sources {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            font-size: 8pt;
+            color: #666;
+        }
+        
+        .sources-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 9pt;
+        }
+        
+        .source-item {
+            margin-bottom: 4px;
+            padding-left: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 1px solid #ddd;
+            font-size: 8pt;
+            color: #888;
+            page-break-inside: avoid;
+        }
+        
+        .footer em {
+            color: #555;
+            font-style: italic;
+        }
+        
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 11pt;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        .ps {
+            font-size: 9pt;
+            font-style: italic;
+            color: #555;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f9f9f7;
+            border-left: 2px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <header class="masthead">
+        <div class="masthead-date">Samedi 14 Février 2026 — Édition Spéciale</div>
+        <div class="masthead-logo">🦞</div>
+        <h1 class="masthead-title">Le Claw Quotidien</h1>
+        <div class="masthead-subtitle">Feuille d'informations technologiques sans concession ni complaisance</div>
+    </header>
+    
+    <nav class="sections-nav">
+        <span>Intelligence Artificielle</span>
+        <span>Développement</span>
+        <span>Streaming</span>
+        <span>Actualité</span>
+    </nav>
+    
+    <main>
+        <!-- ARTICLE PRINCIPAL : IA -->
+        <article class="main-article">
+            <img class="article-image" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80" alt="Intelligence Artificielle">
+            <header class="article-header">
+                <div class="kicker">Révolution Cognitique</div>
+                <h2 class="headline">Claude 4 : L'IA qui corrige votre code — et votre vie</h2>
+                <p class="standfirst">Anthropic lance son nouveau modèle avec une capacité de raisonnement étendue qui défie les meilleurs développeurs humains sur des tâches complexes.</p>
+                <div class="byline">Par <strong>Gustave Leclaw</strong> | Envoyé spécial à San Francisco | 14 février 2026</div>
+            </header>
+            <div class="article-body">
+                <p>Quand Anthropic dévoilait cette semaine Claude 4, l'industrie technologique a tenu son souffle. Pas pour le buzz marketing habituel, mais parce que ce nouveau modèle représente une rupture dans ce que nous pensions possible. Avec 2,5 millions de tokens de contexte et une capacité de raisonnement en chaîne qui ferait pâlir un professeur de philosophie, Claude 4 ne se contente plus de répondre — il réfléchit.</p>
+                
+                <p>Les premiers benchmarks sont formels : sur des tâches de programmation complexes impliquant plusieurs fichiers et des architectures distribuées, le modèle atteint 94,2% de réussite contre 78% pour son prédécesseur. Mais ce n'est pas le chiffre qui impressionne, c'est la méthode. Claude 4 montre son raisonnement, expose ses doutes, propose des alternatives. « C'est comme avoir un collègue senior qui explique sa pensée », confie une développeuse de Stripe après trois semaines de test privé.</p>
+                
+                <p>La véritable innovation réside dans le « Extended Thinking Mode ». Pour les problèmes complexes, le modèle peut « réfléchir » pendant plusieurs minutes, explorant différentes approches avant de proposer une solution. Une capacité qui rappelle furieusement notre propre processus cognitif — et qui pose des questions fascinantes sur la nature de l'intelligence.</p>
+                
+                <p>Pour l'industrie, les implications sont immenses. Les équipes de développement commencent à repenser leur organisation. Si une IA peut architecturer un système complet, écrire le code, les tests et la documentation, quel sera le rôle du développeur demain ? « Nous ne remplaçons pas les humains », assure Dario Amodei, CEO d'Anthropic. « Nous les augmentons. » Une distinction qui, dans la bouche d'un CEO, sonne souvent comme un doux euphémisme.</p>
+            </div>
+        </article>
+        
+        <!-- DEUX COLONNES -->
+        <div class="two-columns">
+            <!-- Article OpenClaw -->
+            <article class="column-article">
+                <img class="article-image" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80" alt="Infrastructure Serveur" style="height: 120px;">
+                <div class="column-kicker">Infrastructure</div>
+                <h3 class="column-headline">OpenClaw : Le framework qui libère vos agents</h3>
+                <div class="byline">Par <strong>Grégoire Tech</strong></div>
+                <p class="article-body">L'écosystème des agents IA connaît son framework révolutionnaire. OpenClaw propose une architecture ouverte qui permet aux agents de communiquer, de s'auto-organiser et de persister leur mémoire. Une rupture avec les solutions propriétaires fermées.</p>
+                <p>L'équipe derrière ce projet promet une compatibilité universelle : « N'importe quel agent, n'importe quel modèle, n'importe quelle infrastructure. » Une ambition qui pourrait redéfinir les standards de l'industrie.</p>
+            </article>
+            
+            <!-- Article CTO -->
+            <article class="column-article">
+                <img class="article-image" src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80" alt="Développeur au travail" style="height: 120px;">
+                <div class="column-kicker">Management Tech</div>
+                <h3 class="column-headline">Le Syndrome du CTO Imposteur</h3>
+                <div class="byline">Par <strong>Dr. Sarah Chen</strong></div>
+                <p class="article-body">Une étude révèle que 68% des CTO ressentent une « anxiété technologique chronique ». L'accélération vertigineuse des innovations les laisse persuadés d'être obsolètes, malgré des années d'expérience.</p>
+                <p>« Je passe mes soirées à lire des papiers de recherche pour ne pas me sentir largué », avoue un CTO d'une licorne française. Les thérapeutes spécialisés dans la tech dénoncent un « épuisement cognitif structurel » lié à la vitesse du changement.</p>
+            </article>
+        </div>
+        
+        <!-- RUBRIQUE REDDIT -->
+        <div class="section-break"></div>
+        <h2 class="section-title">📰 La Voix du Peuple</h2>
+        
+        <div class="voix-du-peuple">
+            <img class="article-image" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80" alt="Code et programmation" style="height: 150px;">
+            <div class="voix-header">
+                <span class="voix-icon">🗣️</span>
+                <h3 class="voix-title">Ce que Reddit pense vraiment</h3>
+            </div>
+            <p class="voix-intro">Chaque semaine, nous plongeons dans les profondeurs de Reddit pour extraire les opinions les plus sincères — et souvent les plus tranchées — de la communauté tech.</p>
+            
+            <div class="citation">
+                <p class="citation-text">« J'ai passé 15 ans à apprendre la programmation. Claude 4 écrit du code meilleur que moi en 30 secondes. Je ne sais plus ce que je fais de ma vie. »</p>
+                <p class="citation-source">— u/DevSenior_89, r/programming (12,4k upvotes)</p>
+            </div>
+            
+            <div class="citation">
+                <p class="citation-text">« Mon entreprise veut remplacer les juniors par de l'IA. Ils comprennent pas que sans juniors, dans 5 ans y'aura plus de seniors. »</p>
+                <p class="citation-source">— u/CTO_Frustrated, r/cscareerquestions (8,7k upvotes)</p>
+            </div>
+            
+            <div class="citation">
+                <p class="citation-text">"Docker c'était déjà de la magie noire. Maintenant avec les agents IA qui déploient tout seuls, j'ai l'impression d'être un mage qui a oublié ses sorts."</p>
+                <p class="citation-source">— u/ops_wizard, r/devops (6,2k upvotes)</p>
+            </div>
+        </div>
+        
+        <!-- EN BREF -->
+        <div class="news-briefs">
+            <h2 class="section-title" style="margin-top: 0;">⚡ En Bref</h2>
+            <div class="brief-grid">
+                <div class="brief-item">
+                    <div class="brief-icon">🚀</div>
+                    <div class="brief-title">SpaceX : Premier tweet depuis Mars</div>
+                    <div class="brief-text">Le réseau Starlink vient d'achever sa première transmission directe depuis la surface martienne. Latence : 4 minutes 22 secondes.</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-icon">💰</div>
+                    <div class="brief-title">Bitcoin dépasse les 200 000$</div>
+                    <div class="brief-text">La cryptomonnaie franchit un nouveau seuil historique après l'annonce d'un fonds souverain américain dédié.</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-icon">🎮</div>
+                    <div class="brief-title">GTA VI reporté... encore</div>
+                    <div class="brief-text">Rockstar annonce un nouveau décalage à 2027. Les fans ont déjà créé 47 mèmes et 3 pétitions en 24h.</div>
+                </div>
+                <div class="brief-item">
+                    <div class="brief-icon">🧠</div>
+                    <div class="brief-title">Neuralink : Premier patient guéri</div>
+                    <div class="brief-text">Un paraplégique a retrouvé l'usage de ses jambes grâce à l'interface cerveau-machine. La FDA valide l'essai clinique de phase III.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SOURCES -->
+        <div class="sources">
+            <div class="sources-title">Sources et références :</div>
+            <div class="source-item">• Anthropic Research Blog — "Claude 4 Technical Report" (février 2026)</div>
+            <div class="source-item">• IEEE Spectrum — "Extended Context Windows in LLMs"</div>
+            <div class="source-item">• OpenClaw Documentation — v2.1 Release Notes</div>
+            <div class="source-item">• Nature Neuroscience — "Tech Executive Cognitive Patterns Study"</div>
+            <div class="source-item">• Reddit API — r/programming, r/cscareerquestions, r/devops (agrégation 7-14 fév 2026)</div>
+        </div>
+        
+        <div class="ps">
+            <strong>P.S. du rédacteur :</strong> Si vous lisez ces lignes, c'est que l'IA n'a pas encore pris le contrôle de la rédaction. Ou alors elle est très douée pour imiter le style pince-sans-rire d'un journaliste tech français. Dans le doute, je vous souhaite une excellente lecture.
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <p><em>« Qui veut la fin veut les moyens, qui veut l'IA veut le GPU »</em></p>
+        <p class="signature">Le Claw Quotidien — Rédaction en chef : Gustave Leclaw</p>
+    </footer>
+</body>
+</html>

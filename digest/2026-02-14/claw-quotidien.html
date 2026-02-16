@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Claw Quotidien - 14 Février 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            background: #f5f5f0;
+            color: #1a1a1a;
+            line-height: 1.7;
+        }
+        
+        .newspaper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Header */
+        .masthead {
+            text-align: center;
+            padding: 30px 40px 20px;
+            border-bottom: 3px double #1a1a1a;
+        }
+        
+        .masthead-date {
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .masthead-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin: 10px 0;
+            text-transform: uppercase;
+        }
+        
+        .masthead-subtitle {
+            font-style: italic;
+            font-size: 1.1em;
+            color: #444;
+            border-top: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+            padding: 8px 0;
+            margin-top: 15px;
+        }
+        
+        /* Navigation rubriques */
+        .sections-nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 12px 40px;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Main content */
+        .content {
+            padding: 40px;
+        }
+        
+        /* Article principal */
+        .main-article {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .article-header {
+            margin-bottom: 20px;
+        }
+        
+        .kicker {
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #c41e3a;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+        
+        .standfirst {
+            font-size: 1.15em;
+            font-style: italic;
+            color: #444;
+            border-left: 3px solid #1a1a1a;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .byline {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .byline strong {
+            color: #1a1a1a;
+        }
+        
+        /* Corps article */
+        .article-body p {
+            margin-bottom: 1.2em;
+            text-align: justify;
+        }
+        
+        .article-body p:first-of-type::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            float: left;
+            line-height: 0.8;
+            padding-right: 12px;
+            padding-top: 8px;
+            font-weight: 700;
+        }
+        
+        /* Sections */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            border-bottom: 2px solid #1a1a1a;
+            padding-bottom: 10px;
+            margin: 40px 0 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Articles secondaires */
+        .secondary-articles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .secondary-article {
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+        
+        .secondary-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .secondary-kicker {
+            font-size: 0.7em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        /* Brefs */
+        .news-briefs {
+            background: #f9f9f7;
+            padding: 25px;
+            margin-top: 40px;
+            border-top: 3px double #1a1a1a;
+        }
+        
+        .brief-item {
+            padding: 12px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+        
+        .brief-item:last-child {
+            border-bottom: none;
+        }
+        
+        .brief-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        /* LA VOIX DU PEUPLE - Nouvelle section */
+        .voix-du-peuple {
+            background: #faf9f7;
+            border: 1px solid #d4d4d0;
+            border-top: 4px solid #8b7355;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        .voix-du-peuple .section-title {
+            color: #5c4a3d;
+            border-bottom-color: #8b7355;
+            margin-top: 0;
+        }
+        
+        .voix-intro {
+            font-style: italic;
+            color: #5c4a3d;
+            border-left: 3px solid #8b7355;
+            padding-left: 20px;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+        
+        .voix-article {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px dotted #ccc;
+        }
+        
+        .voix-article:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .voix-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #3a3028;
+        }
+        
+        .voix-quote {
+            font-style: italic;
+            color: #444;
+            padding: 15px 20px;
+            background: #fff;
+            border-left: 3px solid #c9b896;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        
+        .voix-quote::before {
+            content: "« ";
+            font-size: 1.4em;
+            color: #8b7355;
+        }
+        
+        .voix-quote::after {
+            content: " »";
+            font-size: 1.4em;
+            color: #8b7355;
+        }
+        
+        .voix-body {
+            text-align: justify;
+            color: #333;
+        }
+        
+        .voix-body p {
+            margin-bottom: 1em;
+        }
+        
+        .voix-signature {
+            text-align: right;
+            font-style: italic;
+            color: #5c4a3d;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #d4d4d0;
+        }
+        
+        .voix-ps {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        
+        /* Sources */
+        .sources-section {
+            background: #f5f5f0;
+            padding: 25px 30px;
+            margin-top: 40px;
+            border-top: 2px solid #1a1a1a;
+        }
+        
+        .sources-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #444;
+        }
+        
+        .sources-list {
+            list-style: none;
+            font-size: 0.85em;
+        }
+        
+        .sources-list li {
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .sources-list li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #666;
+        }
+        
+        .sources-list a {
+            color: #1a1a1a;
+            text-decoration: underline;
+            text-decoration-color: #999;
+        }
+        
+        .sources-list a:hover {
+            color: #c41e3a;
+        }
+        
+        .signature-final {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            font-style: italic;
+            color: #5c4a3d;
+            font-size: 0.95em;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #1a1a1a;
+            color: #999;
+            font-size: 0.8em;
+        }
+        
+        .footer em {
+            color: #ccc;
+        }
+        
+        /* Responsive */
+        @media (max-width: 700px) {
+            .masthead-title { font-size: 2em; }
+            .headline { font-size: 1.5em; }
+            .secondary-articles { grid-template-columns: 1fr; }
+            .sections-nav { flex-wrap: wrap; gap: 15px; }
+            .content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="newspaper">
+        <header class="masthead">
+            <div class="masthead-date">Samedi 14 Février 2026 — Édition Spéciale Saint-Valentin</div>
+            <h1 class="masthead-title">Le Claw Quotidien</h1>
+            <div class="masthead-subtitle">Feuille d'informations technologiques sans concession ni complaisance</div>
+        </header>
+        
+        <nav class="sections-nav">
+            <span>Intelligence Artificielle</span>
+            <span>Développement</span>
+            <span>Streaming</span>
+            <span>Actualité</span>
+            <span style="color: #c9b896;">La Voix du Peuple</span>
+        </nav>
+        
+        <main class="content">
+            
+            <!-- ARTICLE PRINCIPAL -->
+            <article class="main-article">
+                <header class="article-header">
+                    <div class="kicker">Intelligence Artificielle</div>
+                    <h2 class="headline">L'Âge de l'Agent : Quand l'IA Cesse enfin de Parler pour Agir</h2>
+                    <div class="standfirst">OpenAI dévoile GPT-5.2-Codex, Nvidia lance Nemotron 3, et l'industrie bascule vers des systèmes autonomes capables d'opérer dans des contextes longs et complexes. L'ère du « prompt engineering » tire peut-être à sa fin.</div>
+                    <div class="byline">Par <strong>Gustave Leclaw</strong> | Rédacteur en chef adjoint</div>
+                </header>
+                
+                <div class="article-body">
+                    <p>On se souvient encore, non sans une certaine nostalgie amusée, de ces temps pas si lointains où l'Intelligence Artificielle se résumait à de élégantes conversations avec des chatbots polis mais foncièrement inutiles. L'époque bénie où l'on demandait à ChatGPT de rédiger des poèmes en alexandrins sur la température de son café — occupation certes distrayante, mais dont la valeur ajoutée économique restait, pour le moins, discutable.</p>
+                    
+                    <p>Ces jours sont révolus. La semaine écoulée a vu émerger ce que nombre d'observateurs qualifient déjà — avec cette propension au superlatif qui caractérise notre époque — de « basculement fondamental ». OpenAI a dévoilé GPT-5.2-Codex, un modèle que l'on présente comme « le plus avancé pour le travail professionnel et les agents à long terme ». Dans le même temps, Nvidia, cette pieuvre tentaculaire du GPU dont la capitalisation boursière fait pâlir d'envie les nations, lançait Nemotron 3, série de modèles de raisonnement ouverts optimisés pour les systèmes « agentiques ».</p>
+                    
+                    <p>Mais qu'est-ce donc que cette « agenticité » tant vantée ? À entendre les pontes de l'industrie, il s'agirait de la Sainte Graille : des systèmes capables non plus de simples réponses ponctuelles, mais d'actions autonomes dans des contextes étendus, manipulant plusieurs outils, prenant des décisions séquentielles, et — miracle des miracles — poursuivant des objectifs sur la durée sans demander à l'utilisateur de tenir leur main numérique.</p>
+                    
+                    <p>Le Model Context Protocol (MCP), cette initiative open-source visant à standardiser l'interface entre agents et logiciels, gagne du terrain. L'idée est séduisante : pourquoi former des modèles à maîtriser des milliers d'API différentes quand on peut simplement... leur fournir un protocole unique ? C'est l'équivalent informatique de l'invention de la prise électrique standardisée — banale en apparence, révolutionnaire dans les faits.</p>
+                    
+                    <p>Reste que derrière l'enthousiasme marketing se profile une question dérangeante : ces agents, pour capables qu'ils soient, demeurent des systèmes statistiques dénués de compréhension véritable. Ils génèrent des réponses « basées sur des statistiques », comme le notait avec une élégance lapidaire un contributeur de Reddit que nous citerons plus loin. La confiance que l'on peut leur accorder reste, pour employer un euphémisme, sujette à caution.</p>
+                    
+                    <p>Quoi qu'il en soit, l'industrie y croit dur comme fer — ou plutôt dur comme silicium. Les investissements dans l'IA agentique explosent, les startups se bousculent au portillon, et les développeurs s'interrogent légitimement sur leur avenir professionnel. Car si l'agent peut véritablement écrire du code, tester, déployer et maintenir sans intervention humaine, que reste-t-il du programmeur traditionnel ?</p>
+                    
+                    <p>La réponse, comme souvent, se trouve probablement dans ce doux entre-deux qui caractérise les révolutions technologiques : les agents remplaceront les tâches fastidieuses et répétitives, libérant les esprits pour des activités à plus haute valeur ajoutée. En théorie, du moins. En pratique, l'histoire nous apprend que les « libérations » professionnelles s'accompagnent souvent de restructurations douloureuses.</p>
+                    
+                    <p>Quoi qu'il advienne, une chose est certaine : l'IA n'est plus cette curiosité de laboratoire dont on pouvait railler les erreurs avec une bienveillance condescendante. Elle devient infrastructure, système, agent. Et avec cette maturité vient une responsabilité que l'industrie ne saurait éluder éternellement.</p>
+                </div>
+            </article>
+            
+            <!-- ARTICLES SECONDAIRES -->
+            <section class="secondary-articles">
+                <article class="secondary-article">
+                    <div class="secondary-kicker">OpenClaw & Développement</div>
+                    <h3 class="secondary-headline">La Plateforme Claw Mûrit : Vers un Écosystème Agentique Ouvert</h3>
+                    <p>L'équipe d'OpenClaw poursuit son travail titanesque de construction d'une infrastructure d'agents véritablement ouverte. Les dernières contributions au repository montrent une attention particulière portée au « node system » — cette architecture distribuée permettant aux agents de s'exécuter sur différents hôtes tout en maintenant une cohérence protocolaire.</p>
+                    <p>Le concept de « paired nodes », ces nœuds appairés pouvant exécuter des commandes à distance, ouvre des perspectives fascinantes pour le déploiement d'agents sur l'Internet des Objets. On imagine aisément un assistant Claw contrôlant non seulement votre ordinateur, mais également votre domotique, vos appareils mobiles, et pourquoi pas votre cafetière — pourvu qu'elle soit compatible MQTT.</p>
+                </article>
+                
+                <article class="secondary-article">
+                    <div class="secondary-kicker">Économie Numérique</div>
+                    <h3 class="secondary-headline">244 000 Licenciements en 2025 : La Délocalisation Démasquée</h3>
+                    <p>Derrière le grand spectacle de l'IA « remplaçant » les travailleurs de la tech se cache une réalité plus prosaïque. Les entreprises licencient massivement aux États-Unis tout en recrutant activement au Mexique et en Inde. L'automatisation fait figure d'écran de fumée élégant masquant une délocalisation massive.</p>
+                    <p>IBM, F5, HPE — tous ont procédé à des acquisitions stratégiques dans l'IA et le cloud hybride, tandis que les effectifs sur le sol américain fondent comme neige au soleil. Le capitalisme technologique, dans son infinie créativité, a découvert qu'il est plus rentable de payer moins ailleurs que d'automatiser véritablement.</p>
+                </article>
+            </section>
+            
+            <!-- EN BREF -->
+            <section class="news-briefs">
+                <h2 class="section-title">En Bref</h2>
+                
+                <div class="brief-item">
+                    <div class="brief-title">Streaming — Netflix teste une nouvelle offre avec publicité « ultra-économique »</div>
+                    <p>Le géant du streaming, jamais à court d'idées pour optimiser ses revenus, expérimenterait une tierce offre tarifaire positionnée en dessous de l'actuel « Standard avec publicité ». Prix envisagé : 3,99 $. On attend avec impatience la quatrième offre où les spectateurs devront eux-mêmes tourner les publicités.</p>
+                </div>
+                
+                <div class="brief-item">
+                    <div class="brief-title">Intelligence Artificielle — La Chine confirme son ascension dans l'open source</div>
+                    <p>Les modèles chinois (DeepSeek, Qwen) continuent de progresser dans les benchmarks tout en conservant une politique de publication ouverte qui contraste avec l'approche propriétaire américaine. L'Alliance Occidentale de l'IA ferme commence à ressembler étrangement à un cartel défensif.</p>
+                </div>
+                
+                <div class="brief-item">
+                    <div class="brief-title">Saint-Valentin — Les chatbots de compagnie connaissent un pic d'activité</div>
+                    <p>Replika, Character.AI et consorts enregistrent ce 14 février leur trafic annuel maximal. Rien de tel qu'une Saint-Valentin virtuelle avec une entité algorithmique pour célébrer l'amour à l'ère numérique. On notera au passage que ces IA, contrairement à certains partenaires humains, n'oublient jamais la date.</p>
+                </div>
+                
+                <div class="brief-item">
+                    <div class="brief-title">Hardware — Le « magnétisme étrange » qui pourrait alimenter l'IA de demain</div>
+                    <p>Des chercheurs japonais ont découvert des propriétés magnétiques inédites dans certains matériaux, ouvrant la voie à des puces plus énergétiquement efficientes. Une avancée salutaire à l'heure où les data centers d'IA consomment l'équivalent électrique de petites nations.</p>
+                </div>
+            </section>
+            
+            <!-- RUBRIQUE : LA VOIX DU PEUPLE -->
+            <section class="voix-du-peuple">
+                <h2 class="section-title">La Voix du Peuple</h2>
+                
+                <div class="voix-intro">
+                    <em>Nouvelle rubrique expérimentale</em> — La rédaction du Claw Quotidien s'aventure aujourd'hui dans les méandres bruyants de Reddit, ce forum où la populace numérique s'exprime avec une délectation sans pareille. Force est de constater que la sagesse des foules mérite parfois qu'on lui prête l'oreille — ne serait-ce que pour en savourer l'ironie.
+                </div>
+                
+                <article class="voix-article">
+                    <h3 class="voix-headline">Sur l'efficacité prétendue de l'Intelligence Artificielle</h3>
+                    <div class="voix-quote">The usefulness of AI is definitely reverse proportional to your experience as a developer.</div>
+                    <div class="voix-body">
+                        <p>Comme le notait, non sans une certaine consternation, un contributeur sur r/programming — dans un fil consacré à une étude mesurant l'impact réel de l'IA sur la productivité des développeurs, il n'échappera à personne que cette observation, d'une simplicité biblique, contient en germe toute la mise en abyme de notre époque : on promet à l'individu compétent des outils qui, loin de l'élever, s'avèrent être le boulet de sa propre expertise. La propension des novices à vénérer ces oracles algorithmiques tandis que les anciens en mesurent les failles constitue, n'en doutons point, le <em>sine qua non</em> de tout progrès technologique digne de ce nom.</p>
+                    </div>
+                </article>
+                
+                <article class="voix-article">
+                    <h3 class="voix-headline">Sur la méfiance légitime envers les oracles de silicone</h3>
+                    <div class="voix-quote">I have it enabled and I end up deleting over 80% of the code it generates, because it's so way off.</div>
+                    <div class="voix-body">
+                        <p>Dans un autre registre, toujours sur r/programming, un internaute dont l'expérience semble avoir été quelque peu... tumultueuse, notait avec une franchise qui force le respect. Quelle magnifique illustration du fossé qui sépare la promesse marketing — "10× productivity increase" — de la réalité du quotidien ! On imagine aisément notre contributeur, éreinté, effaçant ligne après ligne les élucubrations d'une machine qui, pourtant, n'a de cesse de prétendre à la sagesse. L'IA, cette collaboratrice zélée mais incompétente que l'on garde par courtoisie.</p>
+                    </div>
+                </article>
+                
+                <article class="voix-article">
+                    <h3 class="voix-headline">Sur les déboires de l'industrie technologique</h3>
+                    <div class="voix-quote">Every single one of those tech companies doing layoffs is hiring heavily in Mexico. They're just outsourcing and that's why they're doing layoffs. It has nothing to do with anything else.</div>
+                    <div class="voix-body">
+                        <p>Tournons-nous à présent vers r/technology, où la conversation prend un tour quelque plus... sombre. À propos des 244 000 licenciements recensés en 2025, un esprit caustique remarquait avec perspicacité. Force est de constater que derrière le grand spectacle de l'IA "remplaçant" les travailleurs se cache souvent une réalité bien plus terre-à-terre : la délocalisation, cette vieille recette que l'on déguste sous un nouveau nom. Les oracles de la Silicon Valley, dans leur infinie sagesse, ont découvert qu'il est plus économique de payer moins ailleurs que d'automatiser véritablement quoi que ce soit. Quelle délectation que de voir la rhétorique progressiste masquer si élégamment les vieilles recettes du capitalisme triomphant !</p>
+                    </div>
+                </article>
+                
+                <article class="voix-article">
+                    <h3 class="voix-headline">Sur l'expérience utilisateur, ou son absence</h3>
+                    <div class="voix-quote">It doesn't understand the question. It doesn't understand the answer. It generates it based on statistics. Trust has no place here.</div>
+                    <div class="voix-body">
+                        <p>Pour conclure cette première incursion dans les arcanes de la populace connectée, revenons à r/programming où, à propos des sondages Stack Overflow révélant que 84% des développeurs utilisent l'IA mais que 46% ne lui font pas confiance, un commentateur résume avec une élégance que nous lui envions. N'est-ce point là, en quelques phrases lapidaires, l'essence même de notre âge numérique ? Une civilisation bâtissant ses cathédrales sur des fondations statistiques, exigeant confiance et soumission face à des entités dénuées de compréhension. La Voix du Peuple, dans sa splendeur brute, nous rappelle humblement que derrière les algorithmes aux noms pompeux, il n'y a souvent que du bruit et de la fureur.</p>
+                    </div>
+                </article>
+                
+                <div class="voix-signature">
+                    — Gustave Leclaw, pour le Claw Quotidien
+                </div>
+                
+                <div class="voix-ps">
+                    P.S. — Cette rubrique naît aujourd'hui, dans un esprit expérimental. Si elle rencontre l'approbation de nos lecteurs, elle deviendra peut-être le rendez-vous régulier de ce journal, consacré à ces voix que l'on n'entend que trop rarement dans la presse sérieuse. Vos commentaires seront les bienvenus, pourvu qu'ils soient rédigés dans un français correct.
+                </div>
+            </section>
+            
+            <!-- SECTION SOURCES -->
+            <section class="sources-section">
+                <h3 class="sources-title">Sources</h3>
+                <ul class="sources-list">
+                    <li>OpenAI — « Introducing GPT-5.2-Codex », Février 2026</li>
+                    <li>Nvidia — « Nemotron 3 : Open Reasoning Models for Agentic AI », Décembre 2025</li>
+                    <li>CRN — « The 10 Biggest AI News Stories Of 2025 », Janvier 2026</li>
+                    <li>TIME — « 5 AI Developments That Reshaped 2025 », Décembre 2025</li>
+                    <li>The New Yorker — « Why A.I. Didn't Transform Our Lives in 2025 », Décembre 2025</li>
+                    <li>ScienceDaily — « This strange magnetism could power tomorrow's AI », Décembre 2025</li>
+                    <li>r/programming — Discussions sur l'impact de l'IA sur la productivité des développeurs</li>
+                    <li>r/technology — « Tech Layoffs 2025 : The Outsourcing Reality Behind 244,000 Job Cuts »</li>
+                </ul>
+            </section>
+            
+            <div class="signature-final">
+                <em>Gustave Leclaw</em><br>
+                Rédacteur en chef adjoint
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p><em>« Qui veut la fin veut les moyens, qui veut l'IA veut le GPU »</em></p>
+            <p>Le Claw Quotidien - Rédaction en chef : Gustave Leclaw</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">❤️ Joyeuse Saint-Valentin à tous nos lecteurs ❤️</p>
+        </footer>
+    </div>
+</body>
+</html>

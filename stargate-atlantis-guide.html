@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stargate Atlantis - Guide des Épisodes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d4ff, #7b68ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #333;
+            background: rgba(255,255,255,0.05);
+            color: #aaa;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            user-select: none;
+        }
+        
+        .filter-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .filter-btn.active {
+            background: rgba(0,212,255,0.2);
+            border-color: #00d4ff;
+            color: #00d4ff;
+        }
+        
+        .filter-btn.active[data-type="must-watch"] {
+            background: rgba(0,255,136,0.2);
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+        
+        .filter-btn.active[data-type="important"] {
+            background: rgba(255,215,0,0.2);
+            border-color: #ffd700;
+            color: #ffd700;
+        }
+        
+        .filter-btn.active[data-type="optional"] {
+            background: rgba(255,107,107,0.2);
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+        
+        .legend {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .dot.must-watch { background: #00ff88; box-shadow: 0 0 10px #00ff88; }
+        .dot.important { background: #ffd700; box-shadow: 0 0 10px #ffd700; }
+        .dot.optional { background: #ff6b6b; }
+        
+        .season {
+            margin-bottom: 30px;
+        }
+        
+        .season-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #00d4ff;
+        }
+        
+        .episodes {
+            display: grid;
+            gap: 8px;
+        }
+        
+        .episode {
+            display: grid;
+            grid-template-columns: 50px 1fr auto;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            border-left: 4px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .episode:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateX(5px);
+        }
+        
+        .episode.must-watch {
+            border-left-color: #00ff88;
+            background: linear-gradient(90deg, rgba(0,255,136,0.1) 0%, rgba(255,255,255,0.03) 100%);
+        }
+        
+        .episode.important {
+            border-left-color: #ffd700;
+            background: linear-gradient(90deg, rgba(255,215,0,0.1) 0%, rgba(255,255,255,0.03) 100%);
+        }
+        
+        .episode.optional {
+            border-left-color: #ff6b6b;
+            opacity: 0.7;
+        }
+        
+        .episode.optional:hover {
+            opacity: 1;
+        }
+        
+        .ep-num {
+            font-weight: bold;
+            color: #00d4ff;
+            font-size: 0.9rem;
+        }
+        
+        .ep-info {
+            padding: 0 10px;
+        }
+        
+        .ep-title {
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        
+        .ep-note {
+            font-size: 0.75rem;
+            color: #888;
+        }
+        
+        .ep-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .badge-must { background: rgba(0,255,136,0.2); color: #00ff88; }
+        .badge-important { background: rgba(255,215,0,0.2); color: #ffd700; }
+        .badge-skip { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+        
+        .hidden { display: none !important; }
+        
+        .stats {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-num {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .stat-must { color: #00ff88; }
+        .stat-important { color: #ffd700; }
+        .stat-skip { color: #ff6b6b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌌 Stargate Atlantis</h1>
+        <p class="subtitle">Guide des épisodes - Lequel regarder, lequel sauter</p>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="dot must-watch"></div>
+                <span>À voir absolument (histoire principale)</span>
+            </div>
+            <div class="legend-item">
+                <div class="dot important"></div>
+                <span>Important (développement perso)</span>
+            </div>
+            <div class="legend-item">
+                <div class="dot optional"></div>
+                <span>Optionnel (filler/pas essentiel)</span>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-type="all" onclick="toggleFilter('all')">Tous</button>
+            <button class="filter-btn" data-type="must-watch" onclick="toggleFilter('must-watch')">À voir</button>
+            <button class="filter-btn" data-type="important" onclick="toggleFilter('important')">Importants</button>
+            <button class="filter-btn" data-type="optional" onclick="toggleFilter('optional')">Optionnels</button>
+        </div>
+        
+        <!-- Saison 1 -->
+        <div class="season">
+            <h2 class="season-title">Saison 1</h2>
+            <div class="episodes">
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">1-2</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Rising</div>
+                        <div class="ep-note">Le début de l'aventure, introduction de toute l'équipe</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">03</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Hide and Seek</div>
+                        <div class="ep-note">Filler avec un "fantôme", skipable</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">04</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Thirty-Eight Minutes</div>
+                        <div class="ep-note">Premier vrai danger, tension max</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">05</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Suspicion</div>
+                        <div class="ep-note">Premiers Wraiths, découverte ennemie</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">06</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Childhood's End</div>
+                        <div class="ep-note">Planète d'enfants, pas ouf</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">07</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Poisoning the Well</div>
+                        <div class="ep-note">Hoffan, développement médical intéressant</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">08</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Underground</div>
+                        <div class="ep-note">Genii, pas mémorable</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">09</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Home</div>
+                        <div class="ep-note">Mirage pour retourner sur Terre, classique</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">10</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Storm / The Eye</div>
+                        <div class="ep-note">Double épisode génial, tension + action</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">11</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Eye (2ème partie)</div>
+                        <div class="ep-note">Suite du précédent, Kolya 👿</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">12</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Defiant One</div>
+                        <div class="ep-note">Wraith solitaire, moyen</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">13</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Hot Zone</div>
+                        <div class="ep-note">Virus nanite, fondamental pour la suite !</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">14</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Sanctuary</div>
+                        <div class="ep-note">Planète paradis, belle histoire</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">15</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Before I Sleep</div>
+                        <div class="ep-note">Découverte passé Atlantis, cool mais pas obligatoire</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">16</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Brotherhood</div>
+                        <div class="ep-note">ZPM, essentiel pour l'intrigue principale</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">17</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Letters from Pegasus</div>
+                        <div class="ep-note">Messages vers la Terre, moment émouvant</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">18</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Gift</div>
+                        <div class="ep-note">Origine Wraith de Teyla, skipable</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">19-20</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Siege (Part 1 & 2)</div>
+                        <div class="ep-note">FINALE S1 - Bataille épique contre les Wraiths</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Saison 2 -->
+        <div class="season">
+            <h2 class="season-title">Saison 2</h2>
+            <div class="episodes">
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">01</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Siege Part 3</div>
+                        <div class="ep-note">Suite directe, Daedalus arrive !</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">02</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Intruder</div>
+                        <div class="ep-note">Virus alien dans le Daedalus</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">03</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Runner</div>
+                        <div class="ep-note">Introduction Ronon, pas mal</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">04</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Duet</div>
+                        <div class="ep-note">McKay/Cadme fusion, épisode culte et drôle</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">05</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Condemned</div>
+                        <div class="ep-note">Prison spatiale, filler</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">06</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Trinity</div>
+                        <div class="ep-note">Arme ancienne, moyen</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">07</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Instinct</div>
+                        <div class="ep-note">Première Rencontre avec une Wraith "humaine"</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">08</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Conversion</div>
+                        <div class="ep-note">Sheppard transformé, la suite</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">09</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Aurora</div>
+                        <div class="ep-note">Vaisseau ancien endormi, pas mal</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">10</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Lost Boys</div>
+                        <div class="ep-note">Retour des "enfants", moyen</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">11</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Hive</div>
+                        <div class="ep-note">Suite, capture par les Wraiths</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">12</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Epiphany</div>
+                        <div class="ep-note">Sheppard dans dimension temps différent</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">13</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Critical Mass</div>
+                        <div class="ep-note">Bombe sur Atlantis, classique</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">14</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Grace Under Pressure</div>
+                        <div class="ep-note">McKay hallucine Samantha Carter</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">15</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Tower</div>
+                        <div class="ep-note">Découverte autre Atlantis-like, important</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">16</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Long Goodbye</div>
+                        <div class="ep-note">Esprits anciens prennent contrôle</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">17</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Coup D'Etat</div>
+                        <div class="ep-note">Coup d'État Genii, pas ouf</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">18</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Michael</div>
+                        <div class="ep-note">Wraith transformé en humain, arc intéressant</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">19</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Inferno</div>
+                        <div class="ep-note">Volcan sur planète, filler</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">20</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Allies</div>
+                        <div class="ep-note">FINALE - Alliance avec Wraiths ? Gros cliffhanger !</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Saison 3 -->
+        <div class="season">
+            <h2 class="season-title">Saison 3</h2>
+            <div class="episodes">
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">01-02</span>
+                    <div class="ep-info">
+                        <div class="ep-title">No Man's Land / Misbegotten</div>
+                        <div class="ep-note">Suite finale S2, rébellion Wraith</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">03</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Irresistible</div>
+                        <div class="ep-note">Lucius Lavin - épisode drôle culte !</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">04</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Sateda</div>
+                        <div class="ep-note">Passé de Ronon, super épisode action</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">05</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Progeny</div>
+                        <div class="ep-note">Les Asurans (Réplicateurs) !</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">06</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Real World</div>
+                        <div class="ep-note">Weir "réveillée" sur Terre, psychologique</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">07</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Common Ground</div>
+                        <div class="ep-note">Sheppard + Wraith enfermés, sympa</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">08</span>
+                    <div class="ep-info">
+                        <div class="ep-title">McKay and Mrs. Miller</div>
+                        <div class="ep-note">Sœur de McKay, super épisode</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">09</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Phantoms</div>
+                        <div class="ep-note">Fantom Wraith, épisode intense</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">10</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Return (Part 1)</div>
+                        <div class="ep-note">Anciens reprennent Atlantis</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">11</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Return (Part 2)</div>
+                        <div class="ep-note">L'équipe doit reprendre Atlantis !</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">12</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Echoes</div>
+                        <div class="ep-note">Hallucinations collective, mystère</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">13</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Irresponsible</div>
+                        <div class="ep-note">Retour Lucius, moins bon que le 1er</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">14</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Tao of Rodney</div>
+                        <div class="ep-note">McKay surpuissant, développement</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">15</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Game</div>
+                        <div class="ep-title">Sheppard/McKay dieux par accident, génial</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">16</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Ark</div>
+                        <div class="ep-note">Station spatiale en détresse</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">17</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Sunday</div>
+                        <div class="ep-note">Jour de repos, événement tragique</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">18</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Submersion</div>
+                        <div class="ep-note">Atlantis en danger, Asurans attaquent</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">19-20</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Vengeance / First Strike</div>
+                        <div class="ep-note">FINALE - Attaque sur Asuras, gros cliffhanger</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Saison 4 -->
+        <div class="season">
+            <h2 class="season-title">Saison 4</h2>
+            <div class="episodes">
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">01-02</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Adrift / Lifeline</div>
+                        <div class="ep-note">Atlantis perdue dans l'espace, Weir...</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">03</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Reunion</div>
+                        <div class="ep-note">Introduction Carter, nouvelle chef</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">04</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Doppelganger</div>
+                        <div class="ep-note">Entity prend forme Sheppard, horreur/psychologie</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">05</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Travelers</div>
+                        <div class="ep-note">Civilisation nomade dans l'espace</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">06</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Tabula Rasa</div>
+                        <div class="ep-note">Amnésie collective, mystère</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">07</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Missing</div>
+                        <div class="ep-note">Teyla/Keller seules, bof</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">08</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Seer</div>
+                        <div class="ep-note">Prédiction avenir Asurans</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">09</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Miller's Crossing</div>
+                        <div class="ep-note">Père de McKay enlevé</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">10</span>
+                    <div class="ep-info">
+                        <div class="ep-title">This Mortal Coil</div>
+                        <div class="ep-note">Réplicateurs créent copies de l'équipe 😱</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">11</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Be All My Sins Remember'd</div>
+                        <div class="ep-note">Alliance contre Asurans, bataille spatiale</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">12</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Spoils of War</div>
+                        <div class="ep-note">Base Wraith secrète, suite bataille</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">13</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Quarantine</div>
+                        <div class="ep-note">Virus de quarantaine, filler</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">14</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Harmony</div>
+                        <div class="ep-note">Princesse en danger, McKay protecteur</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">15</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Outcast</div>
+                        <div class="ep-note">Père de Sheppard apparaît</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">16</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Trio</div>
+                        <div class="ep-note">Carter/McKay/Keller coincés, drôle</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">17</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Midway</div>
+                        <div class="ep-note">Station Midway attaquée</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">18</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Kindred (Part 1)</div>
+                        <div class="ep-note">Retour de quelqu'un...</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">19</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Kindred (Part 2)</div>
+                        <div class="ep-note">Suite, révélations choc</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">20</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Last Man</div>
+                        <div class="ep-note">FINALE - Sheppard dans le futur, arc Teyla</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Saison 5 -->
+        <div class="season">
+            <h2 class="season-title">Saison 5</h2>
+            <div class="episodes">
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">01</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Search and Rescue</div>
+                        <div class="ep-note">Suite finale S4, sauvetage Teyla</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">02</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Seed</div>
+                        <div class="ep-note">Woolsey arrive, nouvelle direction</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">03</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Broken Ties</div>
+                        <div class="ep-note">Ronon drogué par Wraiths</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">04</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Daedalus Variations</div>
+                        <div class="ep-note">Multiverses Daedalus, concept cool</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">05</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Ghost in the Machine</div>
+                        <div class="ep-note">Retour de Weir... en IA</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">06</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Shrine</div>
+                        <div class="ep-note">McKay perd la tête, émouvant</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">07</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Whispers</div>
+                        <div class="ep-note">Créatures dans brouillard, horreur</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">08</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Queen</div>
+                        <div class="ep-note">Teyla devient Reine Wraith</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">09</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Tracker</div>
+                        <div class="ep-note">Ronon traqué par chasseur</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">10</span>
+                    <div class="ep-info">
+                        <div class="ep-title">First Contact</div>
+                        <div class="ep-title">Nouveaux ennemis découverts</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">11</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Lost Tribe</div>
+                        <div class="ep-note">Suite, révélations sur Anciens</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+                <div class="episode important" data-type="important">
+                    <span class="ep-num">12</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Outsiders</div>
+                        <div class="ep-note">Retour Lucius, dernière apparition</div>
+                    </div>
+                    <span class="ep-badge badge-important">Important</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">13</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Inquisition</div>
+                        <div class="ep-note">Woolsey accusé de trahison</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">14</span>
+                    <div class="ep-info">
+                        <div class="ep-title">The Prodigal</div>
+                        <div class="ep-note">Michael attaque Atlantis</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">15</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Remnants</div>
+                        <div class="ep-note">Découverte tech ancienne</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">16</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Brain Storm</div>
+                        <div class="ep-note">Conférence scientifique avec Neil deGrasse Tyson 😄</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">17</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Infection</div>
+                        <div class="ep-note">Wraiths transformés en humains</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">18</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Identity</div>
+                        <div class="ep-note">Keller possédée</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode optional" data-type="optional">
+                    <span class="ep-num">19</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Vegas</div>
+                        <div class="ep-note">Réalité alternative Las Vegas, stylé</div>
+                    </div>
+                    <span class="ep-badge badge-skip">Optionnel</span>
+                </div>
+                <div class="episode must-watch" data-type="must-watch">
+                    <span class="ep-num">20</span>
+                    <div class="ep-info">
+                        <div class="ep-title">Enemy at the Gate</div>
+                        <div class="ep-note">FINALE - Wraiths attaquent Terre, la fin 😭</div>
+                    </div>
+                    <span class="ep-badge badge-must">Essentiel</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <p>Résumé de ton marathon</p>
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-num stat-must" id="count-must">0</div>
+                    <div class="stat-label">À voir absolument</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num stat-important" id="count-important">0</div>
+                    <div class="stat-label">Importants</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num stat-skip" id="count-optional">0</div>
+                    <div class="stat-label">Optionnels</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let activeFilters = new Set(['all']);
+        
+        function toggleFilter(type) {
+            const btn = event.target;
+            
+            if (type === 'all') {
+                // "Tous" désactive les autres
+                activeFilters.clear();
+                activeFilters.add('all');
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            } else {
+                // Si "Tous" était actif, on le désactive
+                if (activeFilters.has('all')) {
+                    activeFilters.delete('all');
+                    document.querySelector('.filter-btn[data-type="all"]').classList.remove('active');
+                }
+                
+                // Toggle le filtre cliqué
+                if (activeFilters.has(type)) {
+                    activeFilters.delete(type);
+                    btn.classList.remove('active');
+                    // Si plus rien d'actif, on remet "Tous"
+                    if (activeFilters.size === 0) {
+                        activeFilters.add('all');
+                        document.querySelector('.filter-btn[data-type="all"]').classList.add('active');
+                    }
+                } else {
+                    activeFilters.add(type);
+                    btn.classList.add('active');
+                }
+            }
+            
+            applyFilters();
+        }
+        
+        function applyFilters() {
+            document.querySelectorAll('.episode').forEach(ep => {
+                if (activeFilters.has('all') || activeFilters.has(ep.dataset.type)) {
+                    ep.classList.remove('hidden');
+                } else {
+                    ep.classList.add('hidden');
+                }
+            });
+        }
+        
+        // Count episodes
+        function updateStats() {
+            const must = document.querySelectorAll('.episode.must-watch').length;
+            const important = document.querySelectorAll('.episode.important').length;
+            const optional = document.querySelectorAll('.episode.optional').length;
+            
+            document.getElementById('count-must').textContent = must;
+            document.getElementById('count-important').textContent = important;
+            document.getElementById('count-optional').textContent = optional;
+        }
+        
+        updateStats();
+    </script>
+</body>
+</html>
