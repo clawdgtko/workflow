@@ -57,6 +57,51 @@
 
 ---
 
+## 💼 Business Plan SaaS - Projet Actif (NEW)
+
+**Frontend**: https://297e2ae2.business-plan-frontend.pages.dev  
+**Backend API**: https://business-plan-worker.clawdgtko-2a7.workers.dev  
+**Dashboard**: https://business-plan-dashboard.clawdgtko-2a7.workers.dev  
+**Repo**: https://github.com/clawdgtko/business-plan-saas  
+**Stack**: Cloudflare Workers + Hono + Vue.js + D1
+
+### Description
+Générateur IA de business plans professionnels. MVP avec funnel de conversion, paiement Stripe, et dashboard utilisateur.
+
+### Fonctionnalités livrées (16/02)
+- ✅ Auth Magic Link (JWT)
+- ✅ CRUD Business Plan
+- ✅ Onboarding flow (glassmorphism design)
+- ✅ Funnel guest mode (localStorage persistence)
+- ✅ Stripe Express Checkout
+- ✅ Rate limiting & security headers
+- ✅ Monitoring & telemetry
+- ✅ Feature flags system
+- ✅ Analytics tracking
+
+### Équipe Agile (Sprints 2h)
+- @ProductManager, @LeadDev, @ScrumMaster
+- @BackendAgent, @FrontendAgent, @DevOpsAgent, @QAEngineer
+- Coding agents avec Codex CLI
+- Reporting automatique toutes les 30 min
+
+### Design System
+- Glassmorphism, dark mode
+- Gradients violet/fuchsia
+- Cards avec backdrop-blur
+- Mobile-first responsive
+
+### Clés API (Cloudflare Secrets)
+- STRIPE_SECRET_KEY: (wrangler secret)
+- JWT_SECRET: (wrangler secret)
+- DB: business-plan-db-prod (D1)
+
+### Sprint Velocity
+- **Sprint #1**: 6 features en 2h (3 features/hour)
+- **Sprint #2**: En cours (10:45 - 12:45)
+
+---
+
 ## 🎬 Filler Tracker - Projet Actif
 
 **URL**: https://filler-tracker.clawdgtko-2a7.workers.dev

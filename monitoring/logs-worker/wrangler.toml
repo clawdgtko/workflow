@@ -1,0 +1,17 @@
+name = "clawd-logs"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# Cleanup quotidien
+[triggers]
+crons = ["0 3 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "clawd-monitoring"
+database_id = "your-database-id-here"
+
+[vars]
+# Optional: Logflare integration
+# LOGFLARE_API_KEY = ""
+# LOGFLARE_SOURCE_ID = ""

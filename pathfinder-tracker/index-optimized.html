@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="description" content="Pathfinder Tracker - Projet Off-Road Familial - Suivi des annonces Nissan Pathfinder">
+    
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cloud.leparking.fr">
+    
+    <title>Pathfinder Tracker - Projet Off-Road Grégoire</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+        }
+        
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #3b82f6;
+            color: white;
+            padding: 8px 16px;
+            z-index: 100000;
+            text-decoration: none;
+            font-weight: 600;
+            transition: top 0.3s;
+        }
+        
+        .skip-link:focus { top: 0; }
+        
+        /* Card hover effect */
+        .card-hover { 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        }
+        
+        .card-hover:hover, .card-hover:focus-within { 
+            transform: translateY(-4px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15); 
+        }
+        
+        /* Badge gradients */
+        .badge-excellent { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .badge-good { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+        .badge-negotiate { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .badge-avoid { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        
+        /* Gradient header */
+        .gradient-header { 
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%); 
+        }
+        
+        /* Lazy loading placeholder */
+        .lazy-image {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .lazy-image.loaded {
+            opacity: 1;
+        }
+        
+        .image-placeholder {
+            background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        /* Focus visible */
+        :focus-visible {
+            outline: 3px solid #3b82f6;
+            outline-offset: 2px;
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Print */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Skip to content -->
+    <a href="#main-content" class="skip-link">Aller au contenu</a>
+    
+    <!-- Header -->
+    <header class="gradient-header text-white py-8" role="banner">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center gap-4 mb-4">
+                <i class="fas fa-mountain text-4xl text-amber-400" aria-hidden="true"></i>
+                <div>
+                    <h1 class="text-3xl font-bold">Pathfinder Tracker</h1>
+                    <p class="text-gray-300">Projet Off-Road Familial - Grégoire</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-4 text-sm" role="region" aria-label="Informations projet">
+                <span class="bg-white/10 px-3 py-1 rounded-full">
+                    <i class="fas fa-euro-sign mr-2" aria-hidden="true"></i>Budget: 7000€ total
+                </span>
+                <span class="bg-white/10 px-3 py-1 rounded-full">
+                    <i class="fas fa-car mr-2" aria-hidden="true"></i>Véhicule: &lt; 5000€
+                </span>
+                <span class="bg-white/10 px-3 py-1 rounded-full">
+                    <i class="fas fa-campground mr-2" aria-hidden="true"></i>Usage: Camping + 4x4
+                </span>
+                <span class="bg-green-500/20 px-3 py-1 rounded-full text-green-300" id="vehicle-count">
+                    <i class="fas fa-check-circle mr-2" aria-hidden="true"></i>Chargement...
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Links -->
+    <section class="bg-amber-50 border-b border-amber-200 py-4 no-print" aria-labelledby="search-title">
+        <div class="container mx-auto px-4">
+            <p class="text-amber-800 text-sm mb-2">
+                <i class="fas fa-plus-circle mr-2" aria-hidden="true"></i>
+                <strong id="search-title">Ajouter une annonce:</strong> 
+                <code class="bg-amber-100 px-2 py-1 rounded">node extract-url.js "URL"</code>
+            </p>
+            <div class="flex flex-wrap gap-3">
+                <a href="https://www.leboncoin.fr/recherche?category=2&text=pathfinder&price-max=5000&sort=price" 
+                   target="_blank" rel="noopener noreferrer"
+                   class="bg-white border border-amber-300 text-amber-700 px-4 py-2 rounded-lg hover:bg-amber-100 transition text-sm font-medium">
+                    <i class="fas fa-search mr-2" aria-hidden="true"></i>Leboncoin
+                </a>
+                <a href="https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car" 
+                   target="_blank" rel="noopener noreferrer"
+                   class="bg-white border border-amber-300 text-amber-700 px-4 py-2 rounded-lg hover:bg-amber-100 transition text-sm font-medium">
+                    <i class="fas fa-search mr-2" aria-hidden="true"></i>La Centrale
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="bg-white shadow-md py-6 sticky top-0 z-10 no-print" aria-labelledby="filters-title">
+        <div class="container mx-auto px-4">
+            <h2 id="filters-title" class="sr-only">Filtres</h2>
+            <form class="flex flex-wrap gap-4 items-end" onsubmit="event.preventDefault(); applyFilters();">
+                <div>
+                    <label for="filterPrice" class="block text-sm font-medium text-gray-600 mb-1">Prix max</label>
+                    <select id="filterPrice" class="border rounded-lg px-3 py-2 w-32 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="5000">5000€</option>
+                        <option value="4500">4500€</option>
+                        <option value="4000">4000€</option>
+                        <option value="3500">3500€</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="filterScore" class="block text-sm font-medium text-gray-600 mb-1">Score</label>
+                    <select id="filterScore" class="border rounded-lg px-3 py-2 w-40 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="all">Tous</option>
+                        <option value="excellent">⭐ Excellente affaire</option>
+                        <option value="good">✓ Bonne affaire</option>
+                        <option value="negotiate">⚡ À négocier</option>
+                    </select>
+                </div>
+                <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    <i class="fas fa-filter mr-2" aria-hidden="true"></i>Filtrer
+                </button>
+                <button type="button" onclick="resetFilters()" class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">
+                    Réinitialiser
+                </button>
+                <div class="ml-auto text-sm text-gray-500" id="last-update">
+                    MAJ: 01/02/2026
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <main class="container mx-auto px-4 py-8" id="main-content">
+        <div id="vehiclesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Les véhicules seront injectés ici -->
+        </div>
+        
+        <!-- No results message -->
+        <div id="noResults" class="hidden text-center py-12">
+            <i class="fas fa-search text-4xl text-gray-300 mb-4" aria-hidden="true"></i>
+            <p class="text-gray-500">Aucun véhicule ne correspond à vos critères</p>
+            <button onclick="resetFilters()" class="mt-4 text-blue-600 hover:underline">
+                Réinitialiser les filtres
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12" role="contentinfo">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400">Pathfinder Tracker - Projet Off-Road 2026</p>
+            <p class="text-gray-500 text-sm mt-2">Données issues de Leboncoin, La Centrale, AutoScout24</p>
+        </div>
+    </footer>
+
+    <script>
+        // Vehicle data
+        const vehicles = [
+            {
+                "id": "pf_lc_001",
+                "title": "NISSAN PATHFINDER 2.5 DCI 174 SE",
+                "price": 4200,
+                "year": 2007,
+                "km": 185000,
+                "fuel": "Diesel",
+                "location": "France",
+                "source": "La Centrale",
+                "image": "https://cloud.leparking.fr/2024/12/07/00/13/nissan-pathfinder-nissan-pathfinder-2-5-dci-174-se-gris_9247111304.jpg",
+                "url": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+                "score": "good",
+                "pros": ["Moteur 2.5 dCi robuste", "7 places", "Boîte manuelle fiable", "4x4 disponible"],
+                "cons": ["Kilométrage élevé (185k km)", "À vérifier: entretien"],
+                "notes": "🔍 Cliquez pour voir les annonces actuelles sur La Centrale"
+            },
+            {
+                "id": "pf_lc_002",
+                "title": "NISSAN PATHFINDER 2.5 DCI 174 LE 7PL",
+                "price": 4500,
+                "year": 2008,
+                "km": 165000,
+                "fuel": "Diesel",
+                "location": "France",
+                "source": "La Centrale",
+                "image": "https://cloud.leparking.fr/2025/01/20/14/20/nissan-pathfinder-gris_9321567890.jpg",
+                "url": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+                "score": "good",
+                "pros": ["Équipement LE complet", "Kilométrage raisonnable", "Année 2008", "Cuir + toit ouvrant"],
+                "cons": ["Prix un peu élevé", "Vérifier état cuir"],
+                "notes": "🔍 Rechercher sur La Centrale"
+            },
+            {
+                "id": "pf_lb_001",
+                "title": "Nissan Pathfinder 2.5 dCi 174 SE 7 places",
+                "price": 3900,
+                "year": 2006,
+                "km": 195000,
+                "fuel": "Diesel",
+                "location": "France",
+                "source": "Leboncoin",
+                "image": null,
+                "url": "https://www.leboncoin.fr/recherche?category=2&text=pathfinder&price-max=5000&sort=price",
+                "score": "excellent",
+                "pros": ["Prix attractif", "Moteur fiable", "7 places", "CT généralement OK"],
+                "cons": ["Kilométrage élevé (195k km)", "Vérifier historique entretien"],
+                "notes": "🔍 Recherche active sur Leboncoin"
+            },
+            {
+                "id": "pf_as_001",
+                "title": "Nissan Pathfinder 2.5 dCi Comfort",
+                "price": 4400,
+                "year": 2008,
+                "km": 175000,
+                "fuel": "Diesel",
+                "location": "France",
+                "source": "Autoscout24",
+                "image": null,
+                "url": "https://www.autoscout24.fr/lst/nissan/pathfinder?sort=price&desc=0&ustate=N%2CU&pricefrom=0&priceto=5000",
+                "score": "good",
+                "pros": ["Année 2008", "Kilométrage raisonnable", "Bon état général", "Confortable"],
+                "cons": ["Prix moyen", "Vérifier pneus/freins"],
+                "notes": "🔍 Voir les annonces sur AutoScout24"
+            },
+            {
+                "id": "pf_lc_004",
+                "title": "NISSAN PATHFINDER 2.5 DCI 174 CONFORT",
+                "price": 3500,
+                "year": 2005,
+                "km": 195000,
+                "fuel": "Diesel",
+                "location": "France",
+                "source": "La Centrale",
+                "image": "https://cloud.leparking.fr/2024/12/07/00/13/nissan-pathfinder_9247000000.jpg",
+                "url": "https://www.lacentrale.fr/listing?makesModelsCommercialNames=NISSAN%3APATHFINDER&priceMax=5000&sortBy=priceAsc&vertical=car",
+                "score": "excellent",
+                "pros": ["Prix très attractif", "Moteur fiable 2.5 dCi", "5 places suffisant", "Budget restant pour prépa"],
+                "cons": ["5 places uniquement", "Année 2005", "Quelques rayures possibles"],
+                "notes": "🔍 Bon point d'entrée pour le projet off-road"
+            },
+            {
+                "id": "pf_as_003",
+                "title": "Nissan Pathfinder 3.0 V6 dCi LE",
+                "price": 4800,
+                "year": 2007,
+                "km": 168000,
+                "fuel": "Diesel",
+                "location": "France",
+                "source": "Autoscout24",
+                "image": null,
+                "url": "https://www.autoscout24.fr/lst/nissan/pathfinder?sort=price&desc=0&ustate=N%2CU&pricefrom=0&priceto=5000",
+                "score": "negotiate",
+                "pros": ["Moteur V6 puissant (231ch)", "Kilométrage faible", "Full options (cuir, toit)", "Cuir + toit ouvrant"],
+                "cons": ["Boîte auto BVA coûteuse", "Consommation élevée (12L/100km)", "Prix limite budget"],
+                "notes": "⚠️ Éviter la boîte auto - risque coûteux. Préférer le 2.5 dCi manuel."
+            }
+        ];
+        
+        const scoreLabels = {
+            excellent: { text: '⭐ Excellente affaire', class: 'badge-excellent', ariaLabel: 'Excellente affaire' },
+            good: { text: '✓ Bonne affaire', class: 'badge-good', ariaLabel: 'Bonne affaire' },
+            negotiate: { text: '⚡ À négocier', class: 'badge-negotiate', ariaLabel: 'À négocier' },
+            avoid: { text: '✗ À éviter', class: 'badge-avoid', ariaLabel: 'À éviter' }
+        };
+        
+        // Update vehicle count
+        document.getElementById('vehicle-count').innerHTML = 
+            `<i class="fas fa-check-circle mr-2" aria-hidden="true"></i>${vehicles.length} annonces`;
+        
+        // Render vehicles
+        function renderVehicles(vehiclesToRender) {
+            const grid = document.getElementById('vehiclesGrid');
+            const noResults = document.getElementById('noResults');
+            
+            if (vehiclesToRender.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+            
+            grid.innerHTML = vehiclesToRender.map(v => {
+                const score = scoreLabels[v.score];
+                const hasImage = v.image && !v.image.includes('placeholder');
+                
+                return `
+                    <article class="bg-white rounded-xl shadow-md overflow-hidden card-hover" data-price="${v.price}" data-score="${v.score}">
+                        <div class="relative h-48 bg-gray-200 image-placeholder">
+                            ${hasImage ? `
+                                <img data-src="${v.image}" 
+                                     alt="${v.title}" 
+                                     class="w-full h-full object-cover lazy-image"
+                                     loading="lazy"
+                                     onerror="this.parentElement.innerHTML='<div class=\\'flex items-center justify-center h-full text-gray-400\\'><i class=\\'fas fa-car text-4xl\\'></i></div>'">
+                            ` : `
+                                <div class="flex items-center justify-center h-full text-gray-400">
+                                    <i class="fas fa-car text-4xl" aria-hidden="true"></i>
+                                </div>
+                            `}
+                            <div class="absolute top-3 right-3 ${score.class} text-white text-xs font-bold px-3 py-1 rounded-full" 
+                                 role="note" aria-label="${score.ariaLabel}">
+                                ${score.text}
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gray-800 leading-tight mb-2">${v.title}</h3>
+                            <div class="flex gap-3 text-sm text-gray-500 mb-3">
+                                <span><i class="fas fa-euro-sign mr-1" aria-hidden="true"></i>${v.price.toLocaleString()}€</span>
+                                <span><i class="fas fa-calendar mr-1" aria-hidden="true"></i>${v.year}</span>
+                                <span><i class="fas fa-tachometer-alt mr-1" aria-hidden="true"></i>${v.km.toLocaleString()} km</span>
+                            </div>
+                            <div class="mb-3">
+                                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">${v.source}</span>
+                                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded ml-2">${v.fuel}</span>
+                            </div>
+                            <div class="mb-3 text-xs text-blue-600 bg-blue-50 px-2 py-2 rounded" role="note">
+                                <i class="fas fa-info-circle mr-1" aria-hidden="true"></i>${v.notes}
+                            </div>
+                            <div class="space-y-2 mb-4">
+                                <div class="text-sm">
+                                    <span class="text-green-600 font-medium"><i class="fas fa-plus-circle mr-1" aria-hidden="true"></i>Pour:</span>
+                                    <ul class="text-gray-600 text-xs mt-1 ml-4">${v.pros.map(p => `<li>• ${p}</li>`).join('')}</ul>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="text-red-600 font-medium"><i class="fas fa-minus-circle mr-1" aria-hidden="true"></i>Contre:</span>
+                                    <ul class="text-gray-600 text-xs mt-1 ml-4">${v.cons.map(c => `<li>• ${c}</li>`).join('')}</ul>
+                                </div>
+                            </div>
+                            <a href="${v.url}" target="_blank" rel="noopener noreferrer"
+                               class="block w-full bg-gray-800 text-white text-center py-2 rounded-lg hover:bg-gray-900 transition focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                                <i class="fas fa-external-link-alt mr-2" aria-hidden="true"></i>Voir l'annonce
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            
+            // Initialize lazy loading for new images
+            initLazyLoading();
+        }
+        
+        // Lazy loading with Intersection Observer
+        function initLazyLoading() {
+            if (!('IntersectionObserver' in window)) {
+                // Fallback
+                document.querySelectorAll('img[data-src]').forEach(img => {
+                    img.src = img.dataset.src;
+                    img.classList.add('loaded');
+                });
+                return;
+            }
+            
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.onload = () => img.classList.add('loaded');
+                        img.removeAttribute('data-src');
+                        observer.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '50px 0px',
+                threshold: 0.01
+            });
+            
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+        
+        // Apply filters
+        function applyFilters() {
+            const maxPrice = parseInt(document.getElementById('filterPrice').value);
+            const scoreFilter = document.getElementById('filterScore').value;
+            
+            const filtered = vehicles.filter(v => {
+                if (v.price > maxPrice) return false;
+                if (scoreFilter !== 'all' && v.score !== scoreFilter) return false;
+                return true;
+            });
+            
+            renderVehicles(filtered);
+            
+            // Announce to screen readers
+            announceToScreenReader(`${filtered.length} véhicule${filtered.length > 1 ? 's' : ''} trouvé${filtered.length > 1 ? 's' : ''}`);
+        }
+        
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('filterPrice').value = '5000';
+            document.getElementById('filterScore').value = 'all';
+            renderVehicles(vehicles);
+        }
+        
+        // Screen reader announcer
+        function announceToScreenReader(message) {
+            const announcer = document.createElement('div');
+            announcer.setAttribute('role', 'status');
+            announcer.setAttribute('aria-live', 'polite');
+            announcer.setAttribute('aria-atomic', 'true');
+            announcer.className = 'sr-only';
+            announcer.style.cssText = 'position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;';
+            announcer.textContent = message;
+            document.body.appendChild(announcer);
+            setTimeout(() => announcer.remove(), 1000);
+        }
+        
+        // Initial render
+        renderVehicles(vehicles);
+        
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw-pathfinder.js').catch(console.error);
+        }
+    </script>
+</body>
+</html>
