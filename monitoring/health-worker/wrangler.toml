@@ -1,0 +1,15 @@
+name = "clawd-health"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# Health checks toutes les minutes
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "clawd-monitoring"
+database_id = "your-database-id-here"
+
+[vars]
+ALERTS_WORKER_URL = "https://clawd-alerts.clawdgtko-2a7.workers.dev"

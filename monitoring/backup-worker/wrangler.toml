@@ -1,0 +1,24 @@
+name = "clawd-backup"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+# Backup quotidien à 2h du matin
+[triggers]
+crons = ["0 2 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "clawd-monitoring"
+database_id = "your-database-id-here"
+
+[[r2_buckets]]
+binding = "BACKUP_BUCKET"
+bucket_name = "clawd-backups"
+
+[vars]
+ALERTS_WORKER_URL = "https://clawd-alerts.clawdgtko-2a7.workers.dev"
+
+# À configurer
+# CF_ACCOUNT_ID = ""
+# CF_API_TOKEN = ""  # Token avec permission D1:Read
+# DB_DATABASE_ID = ""  # ID de la base D1

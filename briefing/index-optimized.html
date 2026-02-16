@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="Daily Briefing - Vos actualités tech et AI du jour, sélectionnées pour Grégoire">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    
+    <title>Daily Briefing - Grégoire</title>
+    
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- CRITICAL CSS - Inline for fast render -->
+    <style>
+        /* Reset & Critical */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --accent: #00d4ff;
+            --accent-2: #7b2cbf;
+            --text-primary: #eee;
+            --text-secondary: #888;
+            --card-bg: rgba(255,255,255,0.03);
+            --border: rgba(255,255,255,0.1);
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Skip Link - Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--accent);
+            color: #000;
+            padding: 8px 16px;
+            z-index: 100000;
+            text-decoration: none;
+            font-weight: 600;
+            transition: top 0.3s;
+        }
+        
+        .skip-link:focus { top: 0; }
+        
+        /* Container */
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 40px 20px; 
+        }
+        
+        /* Header */
+        header { 
+            text-align: center; 
+            margin-bottom: 40px; 
+            padding: 30px; 
+            background: rgba(255,255,255,0.05); 
+            border-radius: 16px; 
+            border: 1px solid var(--border);
+        }
+        
+        h1 { 
+            font-size: clamp(1.8rem, 5vw, 2.5em); 
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin-bottom: 10px; 
+        }
+        
+        .date { 
+            color: var(--text-secondary); 
+            font-size: 1.1em; 
+        }
+        
+        /* Stats */
+        .stats { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            margin-top: 20px; 
+            flex-wrap: wrap; 
+        }
+        
+        .stat { text-align: center; }
+        
+        .stat-value { 
+            font-size: 2em; 
+            font-weight: bold; 
+            color: var(--accent); 
+        }
+        
+        .stat-label { 
+            color: var(--text-secondary); 
+            font-size: 0.9em; 
+        }
+        
+        /* Sections */
+        .section { margin-bottom: 30px; }
+        
+        .section-title {
+            font-size: 1.3em;
+            color: var(--accent);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0,212,255,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Article Cards */
+        .article {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .article:hover, .article:focus-within {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(0,212,255,0.3);
+            transform: translateX(5px);
+        }
+        
+        .article-title {
+            font-size: 1.1em;
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .article-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .article-title a:hover, .article-title a:focus {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+        
+        .article-meta {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .source { 
+            color: #c084fc; 
+            font-weight: 500; 
+        }
+        
+        .points { color: #ff6b6b; }
+        
+        .article-desc {
+            color: #bbb;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        /* Tags */
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            margin-right: 8px;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+        
+        .tag-ai { background: rgba(123,44,191,0.3); color: #c084fc; }
+        .tag-dev { background: rgba(0,212,255,0.2); color: #00d4ff; }
+        .tag-tech { background: rgba(255,107,107,0.2); color: #ff6b6b; }
+        .tag-security { background: rgba(255,193,7,0.2); color: #ffc107; }
+        
+        /* Highlight */
+        .highlight {
+            background: linear-gradient(90deg, rgba(0,212,255,0.1), rgba(123,44,191,0.1));
+            border-left: 4px solid var(--accent);
+            padding-left: 16px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        /* Focus styles - Accessibility */
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        
+        /* High contrast */
+        @media (prefers-contrast: high) {
+            .article { border-width: 2px; }
+            .tag { border: 1px solid currentColor; }
+        }
+        
+        /* Print */
+        @media print {
+            body { background: white; color: black; }
+            .article { border: 1px solid #ccc; break-inside: avoid; }
+        }
+        
+        /* Mobile */
+        @media (max-width: 640px) {
+            .container { padding: 20px 16px; }
+            header { padding: 20px; }
+            .stats { gap: 20px; }
+            .article { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to content - Accessibility -->
+    <a href="#main-content" class="skip-link">Aller au contenu</a>
+    
+    <div class="container">
+        <!-- Header -->
+        <header role="banner">
+            <h1>📰 Daily Briefing</h1>
+            <div class="date" id="current-date">Chargement...</div>
+            <div class="stats" role="region" aria-label="Statistiques">
+                <div class="stat">
+                    <div class="stat-value" aria-label="24 articles">24</div>
+                    <div class="stat-label">Articles</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" aria-label="6 sources">6</div>
+                    <div class="stat-label">Sources</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" aria-label="Hot topics">🔥</div>
+                    <div class="stat-label">Hot Topics</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Top Stories -->
+            <section class="section" aria-labelledby="top-stories-title">
+                <h2 class="section-title" id="top-stories-title">
+                    <span role="img" aria-label="Fusée">🚀</span> Top Stories
+                </h2>
+                
+                <article class="article highlight">
+                    <h3 class="article-title">
+                        <a href="https://an.dywa.ng/carrier-gnss.html" target="_blank" rel="noopener noreferrer">
+                            Mobile Carriers Can Get Your GPS Location
+                        </a>
+                    </h3>
+                    <div class="article-meta">
+                        <span class="source">Hacker News</span>
+                        <span class="points" role="img" aria-label="Populaire">🔥 745 points</span>
+                        <span>440 comments</span>
+                    </div>
+                    <p class="article-desc">Researchers reveal that mobile carriers can access your precise GPS location data through a combination of cellular network protocols and assisted GPS techniques, raising major privacy concerns.</p>
+                    <div>
+                        <span class="tag tag-security">Privacy</span>
+                        <span class="tag tag-tech">Security</span>
+                    </div>
+                </article>
+
+                <article class="article">
+                    <h3 class="article-title">
+                        <a href="https://www.theregister.com/2026/01/30/road_sign_hijack_ai/" target="_blank" rel="noopener noreferrer">
+                            Autonomous Cars and Drones Cheerfully Obey Prompt Injection by Road Sign
+                        </a>
+                    </h3>
+                    <div class="article-meta">
+                        <span class="source">The Register</span>
+                        <span class="points">🔥 117 points (HN)</span>
+                    </div>
+                    <p class="article-desc">Security researchers demonstrate that AI-powered autonomous vehicles can be tricked by adversarial road signs using prompt injection techniques, causing them to behave dangerously.</p>
+                    <div>
+                        <span class="tag tag-ai">AI</span>
+                        <span class="tag tag-security">Security</span>
+                    </div>
+                </article>
+
+                <article class="article">
+                    <h3 class="article-title">
+                        <a href="https://netbird.io/" target="_blank" rel="noopener noreferrer">
+                            Netbird - Open Source Zero Trust Networking
+                        </a>
+                    </h3>
+                    <div class="article-meta">
+                        <span class="source">Hacker News</span>
+                        <span class="points">🔥 349 points</span>
+                        <span>120 comments</span>
+                    </div>
+                    <p class="article-desc">Open source zero-trust networking platform that combines WireGuard's performance with zero-trust principles. Self-hostable alternative to Tailscale and ZeroTier.</p>
+                    <div>
+                        <span class="tag tag-dev">DevOps</span>
+                        <span class="tag tag-security">Security</span>
+                    </div>
+                </article>
+            </section>
+
+            <!-- AI & Machine Learning -->
+            <section class="section" aria-labelledby="ai-title">
+                <h2 class="section-title" id="ai-title">
+                    <span role="img" aria-label="Robot">🤖</span> AI & Machine Learning
+                </h2>
+                
+                <article class="article">
+                    <h3 class="article-title">
+                        <a href="https://mariozechner.at/posts/2025-11-30-pi-coding-agent/" target="_blank" rel="noopener noreferrer">
+                            What I Learned Building an Opinionated and Minimal Coding Agent
+                        </a>
+                    </h3>
+                    <div class="article-meta">
+                        <span class="source">Hacker News</span>
+                        <span class="points">🔥 150 points</span>
+                    </div>
+                    <p class="article-desc">Deep dive into building a minimal coding agent. Lessons on keeping agents focused, handling context windows, and why less is often more in AI coding assistants.</p>
+                    <div>
+                        <span class="tag tag-ai">AI</span>
+                        <span class="tag tag-dev">Coding</span>
+                    </div>
+                </article>
+
+                <article class="article">
+                    <h3 class="article-title">
+                        <a href="https://wikiedu.org/blog/2026/01/29/generative-ai-and-wikipedia-editing-what-we-learned-in-2025/" target="_blank" rel="noopener noreferrer">
+                            Generative AI and Wikipedia Editing: What We Learned in 2025
+                        </a>
+                    </h3>
+                    <div class="article-meta">
+                        <span class="source">Wiki Education</span>
+                        <span class="points">🔥 186 points (HN)</span>
+                    </div>
+                    <p class="article-desc">Analysis of how generative AI impacted Wikipedia editing throughout 2025 - accuracy challenges, detection methods, and community responses to AI-generated content.</p>
+                    <div>
+                        <span class="tag tag-ai">AI</span>
+                        <span class="tag tag-tech">Wikipedia</span>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Development & Engineering -->
+            <section class="section" aria-labelledby="dev-title">
+                <h2 class="section-title" id="dev-title">
+                    <span role="img" aria-label="Ordinateur">💻</span> Development & Engineering
+                </h2>
+                
+                <article class="article">
+                    <h3 class="article-title">
+                        <a href="https://henrikwarne.com/2026/01/31/in-praise-of-dry-run/" target="_blank" rel="noopener noreferrer">
+                            In Praise of --dry-run
+                        </a>
+                    </h3>
+                    <div class="article-meta">
+                        <span class="source">Hacker News</span>
+                        <span class="points">🔥 216 points</span>
+                        <span>114 comments</span>
+                    </div>
+                    <p class="article-desc">Celebrating the humble --dry-run flag - why every CLI tool should have one and how it saves developers from costly mistakes in production.</p>
+                    <div>
+                        <span class="tag tag-dev">DevOps</span>
+                        <span class="tag tag-tech">Best Practices</span>
+                    </div>
+                </article>
+
+                <article class="article">
+                    <h3 class="article-title">
+                        <a href="https://blog.algomaster.io/p/scaling-a-system-from-0-to-10-million-users" target="_blank" rel="noopener noreferrer">
+                            How to Scale a System from 0 to 10M+ Users
+                        </a>
+                    </h3>
+                    <div class="article-meta">
+                        <span class="source">Hacker News</span>
+                        <span class="points">🔥 84 points</span>
+                    </div>
+                    <p class="article-desc">Comprehensive guide on system architecture evolution - from single server to microservices, covering caching strategies, database scaling, and CDN implementation.</p>
+                    <div>
+                        <span class="tag tag-dev">System Design</span>
+                        <span class="tag tag-tech">Architecture</span>
+                    </div>
+                </article>
+
+                <article class="article">
+                    <h3 class="article-title">
+                        <a href="https://github.com/DataDog/pg_tracing" target="_blank" rel="noopener noreferrer">
+                            pg_tracing: Distributed Tracing for PostgreSQL
+                        </a>
+                    </h3>
+                    <div class="article-meta">
+                        <span class="source">GitHub / DataDog</span>
+                        <span class="points">🔥 91 points (HN)</span>
+                    </div>
+                    <p class="article-desc">Open-source PostgreSQL extension bringing distributed tracing capabilities to your database queries, enabling better observability in microservice architectures.</p>
+                    <div>
+                        <span class="tag tag-dev">PostgreSQL</span>
+                        <span class="tag tag-dev">Observability</span>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer role="contentinfo">
+            <p>Generated with ⚡ for Grégoire</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">Sources: Hacker News, The Verge, TechCrunch, GitHub, Reddit, Daily.dev</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Set current date in French
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('fr-FR', dateOptions);
+        
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw-briefing.js').catch(console.error);
+        }
+        
+        // Add target="_blank" security
+        document.querySelectorAll('a[target="_blank"]').forEach(link => {
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+    </script>
+</body>
+</html>
